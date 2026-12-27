@@ -19,9 +19,7 @@ test.describe('Home Page', () => {
     // Clear search and verify quick access cards
     await searchInput.fill('');
     await expect(
-      page.locator(
-        'a[href="/transparency/financial"], a[href="/transparency/infrastructure"], a[href="/openlgu"], a[href="/statistics"]'
-      )
+      page.getByTestId('quick-access').getByRole('link')
     ).toHaveCount(4);
   });
 
@@ -56,7 +54,7 @@ test.describe('Home Page', () => {
     // Test multiple navigation paths in one test
     const links = [
       '/services',
-      '/transparency/financial',
+      '/transparency/infrastructure',
       '/government/elected-officials',
     ];
 

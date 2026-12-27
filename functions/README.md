@@ -21,12 +21,12 @@ Weather data endpoint with caching.
 **Method:** `GET`
 
 **Query Parameters:**
-- None (uses fixed location: Los Baños)
+- None (uses the location in `config/lgu.config.json`: Hilongos)
 
 **Response:**
 ```json
 {
-  "location": "Los Baños, Laguna",
+  "location": "Hilongos, Leyte",
   "temperature": 28,
   "condition": "Partly Cloudy",
   "humidity": 75,

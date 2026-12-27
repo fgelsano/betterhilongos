@@ -1,6 +1,8 @@
-import { test, expect } from '../test-config';
+import { test, expect, features } from '../test-config';
 
 test.describe('Statistics Page Charts', () => {
+  test.skip(!features.statistics, 'Statistics module is disabled');
+
   test.describe('Population Page Charts', () => {
     test.beforeEach(async ({ page }) => {
       await page.goto('/statistics');

@@ -65,15 +65,17 @@ export const Navbar: FC = () => {
             >
               About
             </Link>
-            <a
-              href={config.lgu.officialWebsite}
-              target='_blank'
-              rel='noreferrer'
-              className='hover:text-kapwa-text-brand inline-flex text-[9px] font-bold tracking-widest whitespace-nowrap text-kapwa-text-support uppercase sm:text-[10px] md:text-xs'
-            >
-              <span className='inline sm:hidden'>Gov.ph</span>
-              <span className='hidden sm:inline'>Official Gov.ph</span>
-            </a>
+            {config.lgu.officialWebsite && (
+              <a
+                href={config.lgu.officialWebsite}
+                target='_blank'
+                rel='noreferrer'
+                className='hover:text-kapwa-text-brand inline-flex text-[9px] font-bold tracking-widest whitespace-nowrap text-kapwa-text-support uppercase sm:text-[10px] md:text-xs'
+              >
+                <span className='inline sm:hidden'>Gov.ph</span>
+                <span className='hidden sm:inline'>Official Gov.ph</span>
+              </a>
+            )}
             <Link
               to={`https://hotlines.bettergov.ph/?city=${encodeURIComponent(config.lgu.name)}&province=${encodeURIComponent(config.lgu.province)}`}
               className='hover:text-kapwa-text-brand inline-flex text-[9px] font-bold tracking-widest whitespace-nowrap text-kapwa-text-support uppercase sm:text-[10px] md:text-xs'
@@ -287,7 +289,7 @@ export const Navbar: FC = () => {
                 onClick={closeMenu}
                 className='block p-4 text-xs font-bold tracking-widest uppercase text-kapwa-text-support'
               >
-                About Better LB
+                About {config.portal.name}
               </Link>
               <Link
                 to='/contact'

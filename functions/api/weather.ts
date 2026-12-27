@@ -9,6 +9,7 @@ import type {
   WeatherData,
   WeatherResponseData,
 } from '../types';
+import lguConfig from '../../config/lgu.config.json';
 
 /**
  * CORS Configuration
@@ -47,17 +48,16 @@ function getCorsHeaders(origin: string | null): Record<string, string> {
   };
 }
 
-// CONFIGURATION - Easy to change for other municipalities
+// Location comes from config/lgu.config.json, shared with the frontend
 const DEFAULT_CITY: CityCoordinates = {
-  name: 'Los Baños',
-  lat: 14.1763,
-  lon: 121.2219,
+  name: lguConfig.location.weather.defaultCity,
+  lat: lguConfig.location.coordinates.lat,
+  lon: lguConfig.location.coordinates.lon,
 };
 
 // Optional: Add more cities if needed
 const ADDITIONAL_CITIES: CityCoordinates[] = [
-  // { name: 'Bay', lat: 14.1833, lon: 121.2833 },
-  // { name: 'Calamba', lat: 14.2167, lon: 121.1667 },
+  // { name: 'City', lat: 0, lon: 0 },
 ];
 
 const ALL_CITIES = [DEFAULT_CITY, ...ADDITIONAL_CITIES];

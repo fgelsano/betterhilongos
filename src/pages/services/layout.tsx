@@ -9,6 +9,8 @@ import { SidebarLayout } from '@/components/layout/SidebarLayout';
 import SearchInput from '@/components/ui/SearchInput';
 
 import ServicesSidebar from './components/ServicesSidebar';
+import { UnverifiedNotice } from './components/UnverifiedNotice';
+import { config } from '@/lib/lguConfig';
 
 // Additional filter types
 export type ServiceSource = 'citizens-charter' | 'community' | 'all';
@@ -68,7 +70,11 @@ export default function ServicesLayout() {
           <PageHeader
             variant='hero'
             title='Local Government Services'
-            description='Explore official municipal services from the Citizens Charter and community contributions. Choose a category to filter or search below.'
+            description={
+              config.services.verified
+                ? 'Explore official municipal services from the Citizens Charter and community contributions. Choose a category to filter or search below.'
+                : 'Browse common municipal services. Choose a category to filter or search below.'
+            }
             actions={
               <SearchInput
                 placeholder='Search for services (e.g., Business Permit)...'
@@ -94,6 +100,7 @@ export default function ServicesLayout() {
         />
       }
     >
+      <UnverifiedNotice />
       <Outlet
         context={{
           searchQuery,

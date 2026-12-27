@@ -133,9 +133,11 @@ export default function ServicesPage() {
             )}
             {selectedSource !== 'all' && (
               <Badge variant='primary' className='gap-1'>
-                {selectedSource === 'citizens-charter'
-                  ? 'Official'
-                  : 'Community'}
+                {selectedSource !== 'citizens-charter'
+                  ? 'Community'
+                  : config.services.verified
+                    ? 'Official'
+                    : 'Citizens Charter'}
                 <button
                   type='button'
                   onClick={() => setSource('all')}

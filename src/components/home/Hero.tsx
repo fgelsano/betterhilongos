@@ -9,6 +9,8 @@ import {
   DollarSignIcon,
   FileTextIcon,
   GavelIcon,
+  ShoppingBagIcon,
+  UsersIcon,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -106,40 +108,55 @@ const Hero: FC = () => {
     return shuffled.slice(0, 2);
   }, []);
 
-  // Quick access cards for key sections (respect feature flags)
+  // Quick access cards in priority order. When a module is disabled, the next
+  // available section takes its slot, up to four cards.
+  const { features } = config;
   const quickAccessCards: QuickAccessCard[] = [
     {
+      enabled: features.transparency && features.financialReports,
       title: t('hero.financialReports'),
       description: t('hero.financialReportsDesc'),
       to: '/transparency/financial',
       icon: <DollarSignIcon className='w-6 h-6' />,
     },
     {
+      enabled: features.transparency,
       title: t('hero.infrastructure'),
       description: t('hero.infrastructureDesc'),
       to: '/transparency/infrastructure',
       icon: <BuildingIcon className='w-6 h-6' />,
     },
-    config.features.openLGU
-      ? {
-          title: t('hero.legislation'),
-          description: t('hero.legislationDesc'),
-          to: '/openlgu',
-          icon: <GavelIcon className='w-6 h-6' />,
-        }
-      : {
-          title: t('hero.government'),
-          description: t('hero.governmentDesc'),
-          to: '/government/elected-officials',
-          icon: <GavelIcon className='w-6 h-6' />,
-        },
     {
+      enabled: features.openLGU,
+      title: t('hero.legislation'),
+      description: t('hero.legislationDesc'),
+      to: '/openlgu',
+      icon: <GavelIcon className='w-6 h-6' />,
+    },
+    {
+      enabled: features.statistics,
       title: t('hero.statistics'),
       description: t('hero.statisticsDesc'),
       to: '/statistics',
       icon: <BarChart3Icon className='w-6 h-6' />,
     },
-  ];
+    {
+      enabled: features.transparency,
+      title: t('hero.procurement'),
+      description: t('hero.procurementDesc'),
+      to: '/transparency/procurement',
+      icon: <ShoppingBagIcon className='w-6 h-6' />,
+    },
+    {
+      enabled: true,
+      title: t('hero.government'),
+      description: t('hero.governmentDesc'),
+      to: '/government/elected-officials',
+      icon: <UsersIcon className='w-6 h-6' />,
+    },
+  ]
+    .filter(card => card.enabled)
+    .slice(0, 4);
 
   return (
     <div className='py-12 from-kapwa-brand-600 to-kapwa-brand-700 bg-linear-to-r text-kapwa-text-inverse md:py-24'>
@@ -251,7 +268,7 @@ const Hero: FC = () => {
             <h2 className='mb-4 text-kapwa-text-inverse kapwa-heading-lg'>
               {t('hero.quickAccess')}
             </h2>
-            <div className='grid grid-cols-2 gap-4'>
+            <div className='grid grid-cols-2 gap-4' data-testid='quick-access'>
               {quickAccessCards.map(card => (
                 <Link
                   key={card.to}

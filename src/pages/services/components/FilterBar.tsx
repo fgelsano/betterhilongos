@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 
 import { Badge } from '@/components/ui/Badge';
+import { config } from '@/lib/lguConfig';
 import { getAllOfficeDivisions } from '@/lib/services';
 
 // Types
@@ -88,7 +89,9 @@ export default function FilterBar({
                   data-testid='filter-source-all'
                 />
                 <FilterPill
-                  label='Official'
+                  label={
+                    config.services.verified ? 'Official' : 'Citizens Charter'
+                  }
                   selected={selectedSource === 'citizens-charter'}
                   onClick={() => onSourceChange('citizens-charter')}
                   data-testid='filter-source-official'

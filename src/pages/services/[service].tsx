@@ -107,10 +107,16 @@ export default function ServiceDetail() {
   ];
   const isTransaction = service.type === 'transaction';
   const updatedAtDate = service.updatedAt ? new Date(service.updatedAt) : null;
-  const isVerified = updatedAtDate !== null && isValid(updatedAtDate);
+  // Nothing counts as verified or official until the whole directory has been
+  // checked against this LGU's own Citizens Charter.
+  const directoryVerified = config.services.verified;
+  const isVerified =
+    directoryVerified && updatedAtDate !== null && isValid(updatedAtDate);
 
-  // Citizens Charter specific
+  // Citizens Charter specific. `isOfficialSource` picks the layout;
+  // `isOfficialData` decides whether to vouch for the content.
   const isOfficialSource = service.source === 'citizens-charter';
+  const isOfficialData = directoryVerified && isOfficialSource;
   const needsVerification = service.needsVerification === true;
 
   const quickInfoArray = service.quickInfo
@@ -184,7 +190,7 @@ export default function ServiceDetail() {
       {/* HEADER */}
       <header
         className={`border-kapwa-border-weak bg-kapwa-bg-surface overflow-hidden rounded-3xl border p-8 shadow-sm md:p-10 ${
-          isOfficialSource ? 'border-l-4 border-l-kapwa-border-success' : ''
+          isOfficialData ? 'border-l-4 border-l-kapwa-border-success' : ''
         }`}
       >
         <div className='max-w-3xl'>
@@ -193,9 +199,15 @@ export default function ServiceDetail() {
             <Badge variant={isTransaction ? 'success' : 'secondary'} dot>
               {isTransaction ? 'Transactional' : 'Resource'}
             </Badge>
-            <Badge variant={isOfficialSource ? 'success' : 'secondary'} dot>
-              {isOfficialSource ? 'Official (CC)' : 'Community'}
-            </Badge>
+            {directoryVerified ? (
+              <Badge variant={isOfficialData ? 'success' : 'secondary'} dot>
+                {isOfficialData ? 'Official (CC)' : 'Community'}
+              </Badge>
+            ) : (
+              <Badge variant='warning' dot>
+                Unverified
+              </Badge>
+            )}
             {service.serviceNumber && (
               <Badge variant='outline'>
                 Service No. {service.serviceNumber}
@@ -230,8 +242,9 @@ export default function ServiceDetail() {
             </div>
           )}
 
-          {/* SINGLE PRIMARY ACTION */}
-          {service.website && (
+          {/* SINGLE PRIMARY ACTION - hidden while unverified, because the
+              template's links go to another LGU's application portal */}
+          {directoryVerified && service.website && (
             <a
               href={service.website}
               target='_blank'
@@ -242,7 +255,7 @@ export default function ServiceDetail() {
               <ExternalLink className='h-4 w-4 transition-transform group-hover:translate-x-0.5' />
             </a>
           )}
-          {service.url && !service.website && (
+          {directoryVerified && service.url && !service.website && (
             <a
               href={service.url}
               target='_blank'
@@ -423,7 +436,7 @@ export default function ServiceDetail() {
           {/* Data Integrity Card */}
           <div
             className={`flex flex-col gap-3 rounded-2xl border p-5 transition-colors ${
-              isOfficialSource
+              isOfficialData
                 ? 'border-kapwa-border-success bg-kapwa-bg-success-weak/30'
                 : isVerified
                   ? 'border-kapwa-border-success bg-kapwa-bg-success-weak/30'
@@ -434,7 +447,7 @@ export default function ServiceDetail() {
               <p className='text-kapwa-text-disabled text-[10px] font-bold tracking-widest uppercase'>
                 Data Integrity
               </p>
-              {isOfficialSource || isVerified ? (
+              {isOfficialData || isVerified ? (
                 <CheckCircle2Icon className='h-4 w-4 text-kapwa-text-success' />
               ) : (
                 <AlertCircle className='text-kapwa-text-support h-4 w-4' />
@@ -443,7 +456,7 @@ export default function ServiceDetail() {
             <div className='flex items-center gap-3'>
               <Clock
                 className={`h-5 w-5 ${
-                  isOfficialSource || isVerified
+                  isOfficialData || isVerified
                     ? 'text-kapwa-text-success'
                     : 'text-kapwa-text-support'
                 }`}
@@ -451,19 +464,19 @@ export default function ServiceDetail() {
               <div>
                 <p
                   className={`text-sm font-bold ${
-                    isOfficialSource || isVerified
+                    isOfficialData || isVerified
                       ? 'text-kapwa-text-strong'
                       : 'text-kapwa-text-strong0'
                   }`}
                 >
-                  {isOfficialSource
+                  {isOfficialData
                     ? 'Official Data'
                     : isVerified
                       ? 'Verified Information'
                       : 'Unverified Data'}
                 </p>
                 <p className='text-kapwa-text-disabled text-[11px] font-medium'>
-                  {isOfficialSource
+                  {isOfficialData
                     ? 'From Citizens Charter document'
                     : isVerified
                       ? `Last Audit: ${format(updatedAtDate!, 'MMMM yyyy')}`

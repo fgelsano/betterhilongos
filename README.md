@@ -19,7 +19,7 @@ Better Hilongos provides residents with:
 - **Government Directory**: Contact information for municipal departments, barangays, and officials
 - **Multi-language Support**: English and Filipino
 
-Feature modules can be switched on or off in [`config/lgu.config.json`](./config/lgu.config.json) under `features`. Currently enabled: OpenLGU, transparency, and statistics. Tourism is disabled.
+Feature modules can be switched on or off in [`config/lgu.config.json`](./config/lgu.config.json) under `features`. Currently enabled: OpenLGU and transparency (procurement and DPWH projects). See [Before turning a section on](#before-turning-a-section-on) for the ones that are off.
 
 ---
 
@@ -31,10 +31,31 @@ Feature modules can be switched on or off in [`config/lgu.config.json`](./config
 | Departments          | To do: `src/data/directory/departments.json` is empty   |
 | Barangays            | To do: `src/data/directory/barangays.json` is empty     |
 | Elected officials    | To do: `executive.json` and `legislative.json` are empty |
-| Services & charter   | To do: still contains placeholder content from the template |
-| Statistics, About    | To do: still contains placeholder content from the template |
+| Services & charter   | To do: Los Baños entries from the template, shown with an "unverified" notice |
+| Statistics           | Hidden: `src/data/statistics/` still holds Los Baños data |
+| Financial reports    | Hidden: `src/data/transparency/sre.json` still holds Los Baños data |
+| History              | Hidden: `src/data/about/` still holds Los Baños history |
+| News feed            | Off: no Hilongos news source is set                      |
+| Deployment           | Paused: see [Deployment](#deployment)                    |
 | Logos & branding     | To do: temporary logos from the template are in use      |
 | Legislative database | To do: Cloudflare D1 is not yet set up for Hilongos      |
+
+### Before turning a section on
+
+The hidden sections still have Los Baños data in the repository, as a format to follow. Replace the data first, then change the setting in `config/lgu.config.json`:
+
+| Setting                      | Replace first                                                     |
+| ---------------------------- | ----------------------------------------------------------------- |
+| `features.statistics`        | `ari.json`, `cmci.json`, and `population.json` in `src/data/statistics/` |
+| `features.financialReports`  | `src/data/transparency/sre.json`                                  |
+| `features.history`           | `history.json` and `highlights.json` in `src/data/about/`         |
+| `services.verified`          | Every service, checked against the Hilongos Citizens Charter      |
+| `news.sourceUrl`             | Set the news site, then adapt the parser in `functions/api/lgu-news.ts` |
+| `lgu.officialWebsite`        | Set the official municipal website to show its links              |
+
+`npm run test` fails if statistics, financial reports, or history are turned on while they still describe Los Baños. It can't check `cmci.json`, which doesn't name its municipality.
+
+After changing a setting, run `npm run generate:sitemap`.
 
 ---
 
@@ -152,7 +173,14 @@ The portal is built for **Cloudflare Pages**:
 - **Database**: Cloudflare D1 for legislative data
 - **Search**: a Meilisearch instance
 
-> **Heads up:** `wrangler.jsonc` and the deploy workflow still reference the BetterLB Cloudflare project and D1 database. Before the first deployment, create Hilongos' own Cloudflare Pages project and D1 database, and update those references. See [`ARCHITECTURE.md`](./ARCHITECTURE.md#deployment) and [`docs/`](./docs/).
+> **Deployment is paused.** `wrangler.jsonc` still has BetterLB's D1 and KV IDs. To start deploying from `main`:
+>
+> 1. Create a Cloudflare Pages project named `betterhilongos`, a D1 database, and a KV namespace.
+> 2. Replace the name, IDs, and `GITHUB_REPO` in `wrangler.jsonc`.
+> 3. Add the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets.
+> 4. Set the repository variable `CLOUDFLARE_DEPLOY_ENABLED` to `true`.
+>
+> See [`ARCHITECTURE.md`](./ARCHITECTURE.md#deployment) and [`docs/`](./docs/).
 
 ---
 

@@ -1,8 +1,10 @@
 /**
  * LGU News API
- * GET /api/lgu-news - Scrapes losbanos.gov.ph homepage for recent news posts
+ * GET /api/lgu-news - Scrapes the LGU homepage for recent news posts
  *
- * Extracts the 3 most recent posts from the Los Baños LGU website homepage.
+ * Reads `news.sourceUrl` in config/lgu.config.json. While that is empty the feed
+ * is off and the endpoint returns 404. The HTML patterns below were written for
+ * the template LGU's website, so check them against the new site before use.
  * Uses KV caching with 15-minute TTL and rate limiting (30 requests/minute).
  */
 import { createKVCache, CACHE_TTL } from '../utils/kv-cache';
@@ -14,6 +16,9 @@ import {
   createRateLimitResponse,
 } from '../utils/rate-limit';
 import type { Env } from '../types';
+import lguConfig from '../../config/lgu.config.json';
+
+const NEWS_SOURCE_URL: string = lguConfig.news.sourceUrl.replace(/\/+$/, '');
 
 /**
  * LGU News Post structure
@@ -44,7 +49,7 @@ async function fetchAndParse(): Promise<LGUNewsResponse> {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 10000);
 
-    const response = await fetch('https://losbanos.gov.ph/', {
+    const response = await fetch(`${NEWS_SOURCE_URL}/`, {
       signal: controller.signal,
     });
     clearTimeout(timeoutId);
@@ -116,10 +121,10 @@ async function fetchAndParse(): Promise<LGUNewsResponse> {
 
       // Prepend base URL to relative paths
       if (url.startsWith('/')) {
-        url = 'https://losbanos.gov.ph' + url;
+        url = NEWS_SOURCE_URL + url;
       }
       if (imageUrl.startsWith('/')) {
-        imageUrl = 'https://losbanos.gov.ph' + imageUrl;
+        imageUrl = NEWS_SOURCE_URL + imageUrl;
       }
 
       posts.push({
@@ -133,7 +138,7 @@ async function fetchAndParse(): Promise<LGUNewsResponse> {
 
     return {
       posts,
-      source: 'losbanos.gov.ph',
+      source: new URL(NEWS_SOURCE_URL).hostname,
       cached: false,
     };
   } catch (error) {
@@ -144,13 +149,21 @@ async function fetchAndParse(): Promise<LGUNewsResponse> {
 
 /**
  * GET /api/lgu-news
- * Returns the 3 most recent news posts from losbanos.gov.ph
+ * Returns the 3 most recent news posts from the configured LGU website
  */
 export async function onRequestGet(context: {
   request: Request;
   env: Env;
 }): Promise<Response> {
   const { request, env } = context;
+
+  if (!NEWS_SOURCE_URL) {
+    return cachedJson(
+      { error: 'News feed is not configured', posts: [] },
+      'none',
+      404
+    );
+  }
 
   try {
     // Rate limit check: 30 requests per minute
@@ -167,7 +180,7 @@ export async function onRequestGet(context: {
     // Use KV cache with 15-minute TTL
     const kvCache = createKVCache(env);
     const result = await kvCache.get<LGUNewsResponse>(
-      'lgu-news:homepage',
+      `lgu-news:${NEWS_SOURCE_URL}`,
       async () => {
         const data = await fetchAndParse();
         return data;

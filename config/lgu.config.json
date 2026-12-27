@@ -7,7 +7,7 @@
     "region": "Eastern Visayas (VIII)",
     "regionCode": "080000000",
     "type": "municipality",
-    "officialWebsite": "https://betterhilongos.org",
+    "officialWebsite": "",
     "provinceWebsite": ""
   },
   "portal": {
@@ -60,6 +60,14 @@
     "openLGU": true,
     "transparency": true,
     "tourism": false,
-    "statistics": true
+    "statistics": false,
+    "financialReports": false,
+    "history": false
+  },
+  "services": {
+    "verified": false
+  },
+  "news": {
+    "sourceUrl": ""
   }
 }

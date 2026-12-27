@@ -53,7 +53,9 @@ export const mainNavigation: NavigationItem[] = [
     label: 'Transparency',
     href: '/transparency',
     children: [
-      { label: 'Financial Reports', href: '/transparency/financial' },
+      ...(config.features.financialReports
+        ? [{ label: 'Financial Reports', href: '/transparency/financial' }]
+        : []),
       {
         label: 'Procurement',
         href: '/transparency/procurement',
@@ -105,7 +107,7 @@ export const footerNavigation = {
         { label: 'Departments', href: '/government/departments' },
         { label: 'Barangay Directory', href: '/government/barangays' },
         { label: 'OpenLGU Portal', href: '/openlgu' },
-        { label: 'Transparency', href: '/transparency/financial' },
+        { label: 'Transparency', href: '/transparency' },
       ],
     },
     {
@@ -168,7 +170,7 @@ export const footerNavigation = {
         },
         // { label: 'Privacy Policy', href: '/privacy' },
         // { label: 'Accessibility', href: '/accessibility' },
-      ],
+      ].filter(link => link.href),
     },
   ],
   socialLinks: [
@@ -187,5 +189,5 @@ export const footerNavigation = {
       href: config.portal.githubUrl,
       target: '_blank',
     },
-  ],
+  ].filter(link => link.href),
 };

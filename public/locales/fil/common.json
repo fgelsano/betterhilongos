@@ -1,7 +1,7 @@
 {
   "hero": {
-    "title": "Maligayang Pagdating sa BetterLB",
-    "subtitle": "Ang volunteer-run portal ng Munisipalidad ng Los Baños. Maghanap ng impormasyon, i-access ang mga serbisyo ng pamahalaan, manatiling updated sa pinakabagong balita tungkol sa Los Baños.",
+    "title": "Maligayang Pagdating sa BetterHilongos",
+    "subtitle": "Ang volunteer-run na portal ng komunidad para sa Munisipalidad ng Hilongos, Leyte. Maghanap ng impormasyon tungkol sa mga lokal na serbisyo, opisyal, at pampublikong rekord.",
     "quickAccess": "Mabilisang Puntahan",
     "nationalId": "National ID",
     "birthCertificate": "Sertipiko ng Kapanganakan",
@@ -18,14 +18,18 @@
     "government": "Pamahalaan",
     "governmentDesc": "Mga opisyal at departamento",
     "statistics": "Istatistika",
-    "statisticsDesc": "Populasyon at demograpiya"
+    "statisticsDesc": "Populasyon at demograpiya",
+    "procurement": "Procurement",
+    "procurementDesc": "Mga bidding at iginawad na kontrata"
   },
   "services": {
     "title": "Mga Sikat na Serbisyo",
     "governmentServices": "Mga Serbisyo ng Pamahalaan",
-    "description": "I-access ang opisyal na mga serbisyo ng pamahalaan nang mabilis at madali. Hanapin ang kailangan para sa pagkamamamayan, negosyo, edukasyon, at iba pa.",
+    "description": "Tingnan ang mga serbisyo ng lokal na pamahalaan ayon sa kategorya. Hanapin ang kailangan para sa pagkamamamayan, negosyo, edukasyon, at iba pa.",
     "viewAll": "Tingnan ang Lahat ng Serbisyo",
-    "viewAllCategory": "Tingnan ang Mga Serbisyo"
+    "viewAllCategory": "Tingnan ang Mga Serbisyo",
+    "unverifiedTitle": "Hindi pa kumpirmado para sa Hilongos",
+    "unverifiedBody": "Kinopya ang mga serbisyong ito mula sa portal ng Los Baños, Laguna bilang panimula. Maaaring iba ang mga kinakailangan, bayarin, hakbang, at opisina sa Hilongos. Magtanong muna sa Munisipyo ng Hilongos bago mag-apply o magbayad."
   },
   "weather": {
     "title": "Mga Update sa Panahon"
@@ -37,7 +41,7 @@
     "title": "Pinakabagong Balita at Updates"
   },
   "footer": {
-    "copyright": "2025 BetterLB.org - Lahat ng nilalaman ay public domain maliban kung iba ang nakasaad."
+    "copyright": "2026 BetterHilongos.org - Lahat ng nilalaman ay public domain maliban kung iba ang nakasaad."
   },
   "navbar": {
     "home": "Home",
@@ -91,8 +95,8 @@
     "registerNow": "Magparehistro Ngayon"
   },
   "government": {
-    "title": "Lokal na Pamahalaan ng Munisipalidad ng Los Baños",
-    "description": "Alamin ang mga pangunahing opisina, konseho, at lokal na yunit na bumubuo sa Munisipal na Pamahalaan ng Los Baños.",
+    "title": "Lokal na Pamahalaan ng Munisipalidad ng Hilongos",
+    "description": "Alamin ang mga pangunahing opisina, konseho, at lokal na yunit na bumubuo sa Munisipal na Pamahalaan ng Hilongos.",
     "executiveTitle": "Sangay na Tagapagpaganap",
     "executiveDescription": "Pinangungunahan ng Alkalde, responsable sa pagpapatupad ng mga patakaran, programa, at ordinansa ng munisipyo.",
     "legislativeTitle": "Sangay na Tagapagbatas",

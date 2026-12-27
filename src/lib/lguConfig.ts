@@ -10,6 +10,7 @@ export interface LGUConfig {
     /** ISO-like region code (e.g. "040000000") */
     regionCode: string;
     type: 'municipality' | 'city' | 'province';
+    /** Official government sites. Leave empty to hide the links. */
     officialWebsite: string;
     provinceWebsite: string;
   };
@@ -50,7 +51,23 @@ export interface LGUConfig {
     openLGU: boolean;
     transparency: boolean;
     tourism: boolean;
+    /** Needs this LGU's own data in src/data/statistics/ */
     statistics: boolean;
+    /** Needs this LGU's own data in src/data/transparency/sre.json */
+    financialReports: boolean;
+    /** Needs this LGU's own data in src/data/about/ */
+    history: boolean;
+  };
+  services: {
+    /**
+     * False while the service directory still holds the template's entries.
+     * Shows a warning, drops "Official" labels, and hides application links.
+     */
+    verified: boolean;
+  };
+  news: {
+    /** LGU homepage to read news posts from. Empty turns the feed off. */
+    sourceUrl: string;
   };
 }
 

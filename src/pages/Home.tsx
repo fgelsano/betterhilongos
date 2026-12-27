@@ -11,6 +11,7 @@ import ServicesSection from '@/components/home/ServicesSection';
 import TimelineSection from '@/components/home/TimelineSection';
 import WeatherMapSection from '@/components/home/WeatherMapSection';
 import { ErrorBoundary } from '@/components/ui/ErrorBoundary';
+import { config } from '@/lib/lguConfig';
 
 const Home: FC = () => {
   return (
@@ -27,9 +28,11 @@ const Home: FC = () => {
             <ServicesSection />
           </ErrorBoundary>
 
-          <ErrorBoundary name='Timeline'>
-            <TimelineSection />
-          </ErrorBoundary>
+          {config.features.history && (
+            <ErrorBoundary name='Timeline'>
+              <TimelineSection />
+            </ErrorBoundary>
+          )}
 
           <ErrorBoundary name='WeatherMap'>
             <WeatherMapSection />

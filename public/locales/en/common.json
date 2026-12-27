@@ -1,7 +1,7 @@
 {
   "hero": {
-    "title": "Welcome to BetterLB",
-    "subtitle": "The volunteer run portal of the Municipality of Los Baños. Find information, access government services, stay updated with the latest news about Los Baños.",
+    "title": "Welcome to BetterHilongos",
+    "subtitle": "The volunteer-run community portal for the Municipality of Hilongos, Leyte. Find information about local services, officials, and public records.",
     "quickAccess": "Quick Access",
     "nationalId": "National ID",
     "birthCertificate": "Birth Certificate",
@@ -18,14 +18,18 @@
     "government": "Government",
     "governmentDesc": "Officials & departments",
     "statistics": "Statistics",
-    "statisticsDesc": "Population & demographics"
+    "statisticsDesc": "Population & demographics",
+    "procurement": "Procurement",
+    "procurementDesc": "Bids & awarded contracts"
   },
   "services": {
     "title": "Popular Services",
     "governmentServices": "Government Services",
-    "description": "Access official government services quickly and easily. Find what you need for citizenship, business, education, and more.",
+    "description": "Browse local government services by category. Find what you need for citizenship, business, education, and more.",
     "viewAll": "View All Services",
-    "viewAllCategory": "View Services"
+    "viewAllCategory": "View Services",
+    "unverifiedTitle": "Not yet confirmed for Hilongos",
+    "unverifiedBody": "These services were copied from the Los Baños, Laguna portal as a starting point. Requirements, fees, steps, and offices may be different in Hilongos. Please check with the Hilongos Municipal Hall before you apply or pay."
   },
   "weather": {
     "title": "Weather Updates"
@@ -37,7 +41,7 @@
     "title": "Latest News & Updates"
   },
   "footer": {
-    "copyright": "2025 BetterLB.org - All content is public domain unless otherwise specified."
+    "copyright": "2026 BetterHilongos.org - All content is public domain unless otherwise specified."
   },
   "navbar": {
     "home": "Home",
@@ -88,8 +92,8 @@
     "registerNow": "Register Now"
   },
   "government": {
-    "title": "Local Government of the Municipality of Los Baños",
-    "description": "Learn about the key offices, councils, and local units that make up the Municipal Government of Los Baños.",
+    "title": "Local Government of the Municipality of Hilongos",
+    "description": "Learn about the key offices, councils, and local units that make up the Municipal Government of Hilongos.",
     "executiveTitle": "Executive Branch",
     "executiveDescription": "Led by the Mayor, responsible for implementing municipal policies, programs, and ordinances.",
     "legislativeTitle": "Legislative Branch",
