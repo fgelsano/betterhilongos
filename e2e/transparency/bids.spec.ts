@@ -99,13 +99,10 @@ test.describe('Transparency Index Page', () => {
   test('transparency index has navigation to subpages', async ({ page }) => {
     // Check for links to transparency subpages
     const transparencyLinks = page.locator('a[href*="/transparency/"]');
-    const linkCount = await transparencyLinks.count();
 
-    // Should have links to infrastructure, procurement, financial, etc.
-    expect(linkCount).toBeGreaterThan(0);
-
-    // Verify first link is visible
+    // Wait for the lazy-loaded page, then check for links to the subpages
     await expect(transparencyLinks.first()).toBeVisible();
+    expect(await transparencyLinks.count()).toBeGreaterThan(0);
   });
 
   test('transparency index has accessible skip link', async ({ page }) => {
