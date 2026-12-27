@@ -98,21 +98,19 @@ python3 scripts/merge_services.py
 
 ### `generate-sitemap.js`
 
-Generates an XML sitemap for search engines.
-
-**Purpose:**
-Creates a sitemap.xml file listing all pages on the site, improving SEO.
+Generates the sitemap for search engines. Pages come from `scripts/lib/site-routes.js`, which reads `config/lgu.config.json` and leaves out disabled sections.
 
 **Output:**
 - `public/sitemap.xml` - Sitemap for search engines
+- `public/robots.txt` - Points search engines to the sitemap
+- `public/llms.txt` - Site guide for AI crawlers (from `generate-llms-txt.js`)
 
 **Usage:**
 ```bash
-node scripts/generate-sitemap.js
+npm run generate:sitemap
 ```
 
-**Automated:**
-Run automatically during the build process.
+Run it after changing the config, departments, or barangays. The build does not run it.
 
 ---
 
