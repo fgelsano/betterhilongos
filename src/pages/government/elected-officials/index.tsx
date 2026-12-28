@@ -12,6 +12,7 @@ import {
   GlobeIcon,
   Landmark,
   MapPinIcon,
+  PhoneIcon,
   ShieldCheck,
   UserIcon,
   UsersIcon,
@@ -26,6 +27,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Card, CardContent } from '@/components/ui/Card';
 
 import { toTitleCase } from '@/lib/stringUtils';
+import { toTelUri } from '@/lib/utils';
 
 import executiveData from '@/data/directory/executive.json';
 import legislativeData from '@/data/directory/legislative.json';
@@ -244,14 +246,12 @@ export default function ElectedOfficialsPage() {
     [allExecutive]
   );
 
-  const sbData = legislativeData.find(
-    item => item.slug === '12th-sangguniang-bayan'
-  );
+  const sbData = legislativeData.find(item => item.branch === 'Legislative');
 
   const getChairedCommittees = (memberName: string): Committee[] =>
-    (sbData?.permanent_committees ?? []).filter(
+    ((sbData?.permanent_committees ?? []) as Committee[]).filter(
       c => c.chairperson?.toLowerCase() === memberName.toLowerCase()
-    ) as Committee[];
+    );
 
   const websiteUrl = sbData?.website
     ? sbData.website.startsWith('http')
@@ -323,7 +323,7 @@ export default function ElectedOfficialsPage() {
           className='shadow-sm'
         >
           {/* Chamber contact info */}
-          {(sbData.address || sbData.website) && (
+          {(sbData.address || sbData.trunkline || sbData.website) && (
             <div className='mb-6'>
               <ContactContainer variant='grid' className='md:grid-cols-2'>
                 {sbData.address && (
@@ -331,6 +331,14 @@ export default function ElectedOfficialsPage() {
                     icon={MapPinIcon}
                     label='Office Location'
                     value={sbData.address}
+                  />
+                )}
+                {sbData.trunkline && (
+                  <ContactItem
+                    icon={PhoneIcon}
+                    label='Office Line'
+                    value={sbData.trunkline}
+                    href={toTelUri(sbData.trunkline) ?? undefined}
                   />
                 )}
                 {websiteUrl && (
@@ -358,30 +366,32 @@ export default function ElectedOfficialsPage() {
           </div>
 
           {/* Link to committees */}
-          <div className='border-kapwa-border-weak mt-6 flex flex-col items-center justify-between gap-4 border-t pt-6 sm:flex-row'>
-            <div className='flex items-center gap-3'>
-              <BookOpenIcon className='text-kapwa-text-disabled h-5 w-5 shrink-0' />
-              <div>
-                <p className='text-kapwa-text-strong text-sm font-bold'>
-                  Standing Committees
-                </p>
-                <p className='text-kapwa-text-disabled text-xs'>
-                  {sbData.permanent_committees?.length ?? 0} active committees
-                  with full member listings
-                </p>
+          {(sbData.permanent_committees?.length ?? 0) > 0 && (
+            <div className='border-kapwa-border-weak mt-6 flex flex-col items-center justify-between gap-4 border-t pt-6 sm:flex-row'>
+              <div className='flex items-center gap-3'>
+                <BookOpenIcon className='text-kapwa-text-disabled h-5 w-5 shrink-0' />
+                <div>
+                  <p className='text-kapwa-text-strong text-sm font-bold'>
+                    Standing Committees
+                  </p>
+                  <p className='text-kapwa-text-disabled text-xs'>
+                    {sbData.permanent_committees?.length ?? 0} active committees
+                    with full member listings
+                  </p>
+                </div>
               </div>
+              <Link to='/government/elected-officials/committees'>
+                <Button
+                  variant='outline'
+                  size='sm'
+                  className='text-[10px] font-bold tracking-widest uppercase'
+                  rightIcon={<ArrowRight className='h-3 w-3' />}
+                >
+                  View Committees
+                </Button>
+              </Link>
             </div>
-            <Link to='/government/elected-officials/committees'>
-              <Button
-                variant='outline'
-                size='sm'
-                className='text-[10px] font-bold tracking-widest uppercase'
-                rightIcon={<ArrowRight className='h-3 w-3' />}
-              >
-                View Committees
-              </Button>
-            </Link>
-          </div>
+          )}
         </DetailSection>
       )}
 
@@ -391,11 +401,11 @@ export default function ElectedOfficialsPage() {
           <Briefcase className='text-kapwa-text-support h-8 w-8 shrink-0' />
           <div>
             <h4 className='text-kapwa-text-strong font-bold'>
-              Looking for Department Heads?
+              Looking for a municipal office?
             </h4>
             <p className='text-kapwa-text-disabled text-sm'>
-              Municipal Treasurer, Assessor, Engineer, and other service heads
-              are listed in the directory.
+              See the offices, their contact details, and the services they
+              provide.
             </p>
           </div>
         </div>

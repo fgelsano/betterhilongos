@@ -2,7 +2,7 @@ import { GlobeIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
 
 import { Badge } from '@/components/ui/Badge';
 
-import { toTitleCase } from '@/lib/stringUtils';
+import { barangayTitle } from '@/lib/stringUtils';
 import { toTelUri } from '@/lib/utils';
 import { lguLabels } from '@/lib/lguLabels';
 
@@ -34,12 +34,11 @@ export function BarangayHeader({ barangay }: BarangayHeaderProps) {
             className='text-kapwa-text-brand h-5 w-5'
           />
           <h1 className='kapwa-heading-lg text-kapwa-text-strong'>
-            Barangay{' '}
-            {toTitleCase(barangay.barangay_name.replace('BARANGAY', ''))}
+            {barangayTitle(barangay.barangay_name)}
           </h1>
         </div>
         <Badge variant='secondary' dot>
-          Official Profile
+          Barangay Profile
         </Badge>
       </div>
 

@@ -20,12 +20,14 @@ import {
 } from '@/components/navigation/Breadcrumb';
 import { Badge } from '@/components/ui/Badge';
 import { Card, CardContent } from '@/components/ui/Card';
+import { EmptyState } from '@/components/ui/EmptyState';
 
 import { toTitleCase } from '@/lib/stringUtils';
 import { toTelUri } from '@/lib/utils';
 import { lguLabels } from '@/lib/lguLabels';
 
 import departmentsData from '@/data/directory/departments.json';
+import { UnverifiedNotice } from '@/pages/services/components/UnverifiedNotice';
 import mergedServicesData from '@/data/citizens-charter/merged-services.json';
 
 export default function DepartmentDetail() {
@@ -107,7 +109,7 @@ export default function DepartmentDetail() {
             </h1>
           </div>
           <Badge variant='secondary' dot>
-            Official Profile
+            Office Profile
           </Badge>
         </div>
 
@@ -154,6 +156,16 @@ export default function DepartmentDetail() {
 
       {/* --- MAIN CONTENT --- */}
       <div className='space-y-6'>
+        {!dept.department_head?.name && associatedServices.length === 0 && (
+          <EmptyState
+            icon={Briefcase}
+            title='Details not listed yet'
+            message='We are still collecting the head, contact details, and services of this office. If you know them, you can help.'
+            actionHref='/contribute'
+            actionLabel='Suggest an update'
+          />
+        )}
+
         {/* Office Leadership */}
         {dept.department_head?.name && (
           <div
@@ -172,7 +184,7 @@ export default function DepartmentDetail() {
                 </div>
                 <div className='flex-1'>
                   <h3 className='text-kapwa-text-strong text-xl font-bold'>
-                    {dept.department_head.name}
+                    {toTitleCase(dept.department_head.name)}
                   </h3>
                   <Badge variant='secondary' className='mt-1'>
                     Department Head
@@ -203,6 +215,7 @@ export default function DepartmentDetail() {
             <p className='text-kapwa-text-disabled pl-1 text-[10px] font-bold tracking-widest uppercase'>
               Department Services
             </p>
+            <UnverifiedNotice />
             <div className='grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'>
               {associatedServices.map(service => (
                 <Link
@@ -236,25 +249,6 @@ export default function DepartmentDetail() {
             </div>
           </div>
         )}
-
-        {/* Office Mandate */}
-        <div className='space-y-2' role='group' aria-label='Office Mandate'>
-          <p className='sr-only'>Office Mandate</p>
-          <p className='text-kapwa-text-disabled pl-1 text-[10px] font-bold tracking-widest uppercase'>
-            Office Mandate
-          </p>
-          <Card variant='default' hover={false} className='bg-kapwa-bg-surface'>
-            <CardContent className='p-6'>
-              <p className='text-kapwa-text-support text-sm leading-relaxed'>
-                The {toTitleCase(dept.office_name)} is a frontline office of the
-                {lguLabels.fullName}. It is responsible for executing
-                administrative mandates and technical functions to ensure the
-                delivery of high-quality public services within the Science and
-                Nature City.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
       </div>
     </div>
   );

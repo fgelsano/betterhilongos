@@ -8,7 +8,7 @@ export function formatGovName(text: string, _type: 'department' | 'barangay') {
       : text.replace(/BARANGAY /gi, '').trim();
 
   // 2. Define words that should stay lowercase
-  const minorWords = ['of', 'the', 'and', 'for', 'in', 'on'];
+  const minorWords = ['of', 'the', 'and', 'for', 'in', 'on', 'to'];
 
   // 3. Define acronyms that should stay uppercase
   const acronyms = ['ICT', 'HR', 'BFP', 'PNP', 'MDRRMO', 'MSWDO', 'MPDC'];
@@ -36,7 +36,7 @@ export function toTitleCase(text: string) {
   if (!text) return '';
 
   // Words that should stay lowercase
-  const minorWords = ['of', 'and', 'the', 'in', 'for', 'on', 'with'];
+  const minorWords = ['of', 'and', 'the', 'in', 'for', 'on', 'to', 'with'];
   // Acronyms that should stay uppercase
   const acronyms = [
     'GAD',
@@ -67,4 +67,14 @@ export function toTitleCase(text: string) {
       return word.charAt(0).toUpperCase() + word.slice(1);
     })
     .join(' ');
+}
+
+/** "BARANGAY PA-A" -> "Pa-a", "CENTRAL BARANGAY" -> "Central Barangay" */
+export const barangayShortName = (name: string) =>
+  toTitleCase(name.replace(/^BARANGAY /i, ''));
+
+/** "BARANGAY PA-A" -> "Barangay Pa-a", "CENTRAL BARANGAY" -> "Central Barangay" */
+export function barangayTitle(name: string) {
+  const shortName = barangayShortName(name);
+  return shortName.endsWith(' Barangay') ? shortName : `Barangay ${shortName}`;
 }

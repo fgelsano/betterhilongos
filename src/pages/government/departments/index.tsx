@@ -29,7 +29,7 @@ export default function DepartmentsIndex() {
     <>
       <PageHero
         title='Municipal Departments'
-        description={`${filtered.length} active offices.`}
+        description={`${filtered.length} offices listed.`}
       >
         <SearchInput
           value={search}
@@ -61,14 +61,11 @@ export default function DepartmentsIndex() {
                       <Icon className='h-5 w-5' />
                     </div>
                     <div className='min-w-0 flex-1'>
-                      <h3 className='group-hover:text-kapwa-text-brand text-kapwa-text-strong truncate text-sm leading-tight font-bold transition-colors md:text-base'>
+                      <h3 className='group-hover:text-kapwa-text-brand text-kapwa-text-strong text-sm leading-tight font-bold transition-colors md:text-base'>
                         {toTitleCase(
                           formatGovName(dept.office_name, 'department')
                         )}
                       </h3>
-                      <p className='text-kapwa-text-disabled mt-0.5 truncate text-[10px] font-bold tracking-widest uppercase'>
-                        {dept.office_name}
-                      </p>
                     </div>
                     <ArrowRight className='group-hover:text-kapwa-text-link text-kapwa-text-support mt-1 h-4 w-4 transition-all' />
                   </div>

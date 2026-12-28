@@ -27,9 +27,7 @@ interface Committee {
 export default function MunicipalCommitteesPage() {
   const [searchTerm, setSearchTerm] = useState('');
 
-  const sbData = legislativeData.find(
-    item => item.slug === '12th-sangguniang-bayan'
-  );
+  const sbData = legislativeData.find(item => item.branch === 'Legislative');
 
   const committees = useMemo(
     () => (sbData?.permanent_committees ?? []) as Committee[],
