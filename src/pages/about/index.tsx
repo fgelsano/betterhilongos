@@ -242,7 +242,7 @@ const AboutPage: FC = () => {
               <div className='flex flex-col justify-center gap-4 sm:flex-row'>
                 <Link to='/contact'>
                   <Button
-                    className='bg-kapwa-bg-accent-yellow-default hover:bg-kapwa-accent-yellow-hover text-kapwa-text-brand hover:opacity-90'
+                    className='bg-kapwa-bg-accent-yellow-default hover:bg-kapwa-accent-yellow-hover text-kapwa-text-brand-bold hover:opacity-90'
                     size='lg'
                     leftIcon={<MessageCircleIcon className='h-5 w-5' />}
                   >

@@ -159,14 +159,14 @@ const Hero: FC = () => {
     .slice(0, 4);
 
   return (
-    <div className='py-12 from-kapwa-brand-600 to-kapwa-brand-700 bg-linear-to-r text-kapwa-text-inverse md:py-24'>
+    <div className='py-12 from-kapwa-brand-700 to-kapwa-brand-800 bg-linear-to-r text-kapwa-text-inverse md:py-24'>
       <div className='container px-4 mx-auto'>
         <div className='grid grid-cols-1 gap-8 items-center lg:grid-cols-2'>
           <div className='animate-fade-in'>
             <h1 className='mb-4 text-kapwa-text-inverse kapwa-heading-xl'>
               {t('hero.title')}
             </h1>
-            <p className='mb-8 max-w-lg opacity-80 text-kapwa-text-inverse kapwa-body-md-default'>
+            <p className='mb-8 max-w-lg text-kapwa-text-inverse kapwa-body-md-default'>
               {t('hero.subtitle')}
             </p>
 
@@ -283,7 +283,7 @@ const Hero: FC = () => {
                   <span className='text-kapwa-text-inverse kapwa-body-md-strong'>
                     {card.title}
                   </span>
-                  <span className='text-kapwa-text-inverse/70 kapwa-body-sm-default'>
+                  <span className='text-kapwa-text-inverse kapwa-body-sm-default'>
                     {card.description}
                   </span>
                 </Link>

@@ -46,7 +46,7 @@ export function ContactItem({
     >
       {/* Icon Wrapper */}
       <div
-        className='group-hover:bg-kapwa-bg-surface-brand group-hover:text-kapwa-text-brand bg-kapwa-bg-surface-raised text-kapwa-text-disabled shrink-0 rounded-lg p-2 transition-colors'
+        className='group-hover:bg-kapwa-bg-surface-brand-active group-hover:text-kapwa-text-brand bg-kapwa-bg-surface-raised text-kapwa-text-disabled shrink-0 rounded-lg p-2 transition-colors'
         aria-hidden='true'
       >
         <Icon className='h-4 w-4' />

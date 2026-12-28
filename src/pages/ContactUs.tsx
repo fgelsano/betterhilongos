@@ -221,7 +221,7 @@ const ContactUs: FC = () => {
           <h3 className='text-kapwa-text-inverse mb-4 kapwa-heading-md font-bold'>
             Ready to Make a Difference?
           </h3>
-          <p className='text-kapwa-text-inverse/80 mx-auto mb-6 max-w-2xl'>
+          <p className='text-kapwa-text-inverse mx-auto mb-6 max-w-2xl'>
             Join our community of volunteers building better digital services
             for the Philippines.
           </p>

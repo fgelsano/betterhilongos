@@ -128,7 +128,7 @@ export default function TimelineSection() {
             <Button
               variant='primary'
               onClick={() => setShowAll(!showAll)}
-              className='bg-kapwa-bg-surface text-kapwa-text-brand hover:bg-kapwa-bg-surface-brand'
+              className='bg-kapwa-bg-surface text-kapwa-text-brand hover:bg-kapwa-bg-surface-brand-active'
               rightIcon={
                 <ChevronDown
                   className={`h-4 w-4 transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`}

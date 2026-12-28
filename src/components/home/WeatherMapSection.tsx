@@ -247,7 +247,7 @@ export default function WeatherMapSection() {
                       return (
                         <div
                           key={idx}
-                          className='hover:bg-kapwa-bg-surface-brand bg-kapwa-bg-hover flex w-full flex-col items-center gap-1.5 rounded-xl p-2 transition-all duration-200 hover:-translate-y-0.5 sm:flex-1 sm:p-3'
+                          className='hover:bg-kapwa-bg-surface-brand-active bg-kapwa-bg-hover flex w-full flex-col items-center gap-1.5 rounded-xl p-2 transition-all duration-200 hover:-translate-y-0.5 sm:flex-1 sm:p-3'
                         >
                           <IconComp className='text-kapwa-text-brand h-6 w-6' />
                           <div className='text-base font-bold'>

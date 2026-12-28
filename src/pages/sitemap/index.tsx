@@ -134,7 +134,7 @@ const SitemapPage: FC = () => {
                         <Link
                           key={linkIndex}
                           to={link.url}
-                          className='flex flex-col p-4 rounded-lg border transition-colors group hover:border-kapwa-border-brand hover:bg-kapwa-bg-surface-brand border-kapwa-border-weak'
+                          className='flex flex-col p-4 rounded-lg border transition-colors group hover:border-kapwa-border-brand hover:bg-kapwa-bg-surface-brand-active border-kapwa-border-weak'
                         >
                           <div className='flex justify-between items-center mb-2'>
                             <h3 className='font-medium group-hover:text-kapwa-text-brand text-kapwa-text-strong'>

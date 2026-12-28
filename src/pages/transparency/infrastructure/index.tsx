@@ -256,7 +256,7 @@ export default function InfrastructurePage() {
           value={stats.infraYear || 'N/A'}
           subtext='Most Recent'
           icon={CalendarCheck}
-          iconBg='bg-kapwa-orange-50 text-kapwa-orange-600'
+          iconBg='bg-kapwa-orange-50 text-kapwa-text-accent-orange'
         />
       </CardGrid>
 
