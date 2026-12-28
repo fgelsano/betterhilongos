@@ -106,12 +106,14 @@ Enable/disable entire sections in `config/lgu.config.json`:
     "openLGU": true,
     "transparency": true,
     "tourism": false,
-    "statistics": true
+    "statistics": true,
+    "financialReports": false,
+    "history": false
   }
 }
 ```
 
-Routes and navigation automatically hide disabled features.
+Turn on `statistics`, `financialReports`, and `history` only after replacing the template's data. Routes and navigation automatically hide disabled features.
 
 ---
 

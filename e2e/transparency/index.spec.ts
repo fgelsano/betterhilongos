@@ -24,14 +24,10 @@ test.describe('Transparency Pages', () => {
   test('transparency index displays navigation cards', async ({ page }) => {
     // Check that transparency section cards are displayed
     const cards = page.locator('a[href^="/transparency/"]');
-    const count = await cards.count();
 
-    // Should have multiple transparency sections
-    expect(count).toBeGreaterThan(0);
-
-    // Check first card is visible
-    const firstCard = cards.first();
-    await expect(firstCard).toBeVisible();
+    // Wait for the lazy-loaded page, then check for multiple sections
+    await expect(cards.first()).toBeVisible();
+    expect(await cards.count()).toBeGreaterThan(1);
   });
 
   test('transparency section cards are navigable', async ({ page }) => {

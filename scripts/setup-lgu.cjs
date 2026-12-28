@@ -148,7 +148,7 @@ async function main() {
       region,
       regionCode,
       type: lguType,
-      officialWebsite: `https://${domain}`,
+      officialWebsite: '',
       provinceWebsite: '',
     },
     portal: {
@@ -195,7 +195,12 @@ async function main() {
       transparency: enableTransparency,
       tourism: enableTourism,
       statistics: enableStats,
+      // These show the template's data until src/data is replaced
+      financialReports: false,
+      history: false,
     },
+    services: { verified: false },
+    news: { sourceUrl: '' },
   };
 
   const configPath = path.join(ROOT, 'config', 'lgu.config.json');

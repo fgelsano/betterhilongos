@@ -4,6 +4,7 @@ import {
   SidebarContainer,
   SidebarItem,
 } from '@/components/navigation/SidebarNavigation';
+import { config } from '@/lib/lguConfig';
 
 const sections = [
   {
@@ -21,7 +22,9 @@ const sections = [
     slug: 'infrastructure',
     icon: Truck,
   },
-];
+].filter(
+  section => section.slug !== 'financial' || config.features.financialReports
+);
 
 export default function TransparencySidebar() {
   return (

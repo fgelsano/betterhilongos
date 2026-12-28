@@ -1,7 +1,9 @@
-import { test, expect } from '../test-config';
+import { test, expect, features } from '../test-config';
 import { assertKapwaTokens } from '../utils/kapwa';
 
 test.describe('Statistics Pages', () => {
+  test.skip(!features.statistics, 'Statistics module is disabled');
+
   test.beforeEach(async ({ page }) => {
     // Navigate to statistics index before each test
     await page.goto('/statistics');

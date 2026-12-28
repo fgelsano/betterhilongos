@@ -10,7 +10,14 @@
 
 /* eslint-disable react-hooks/rules-of-hooks -- 'use' is from Playwright fixtures, not React */
 
+import { readFileSync } from 'node:fs';
+
 import { test as base, expect } from '@playwright/test';
+
+/** Feature flags, so specs for disabled modules can skip themselves */
+export const { features } = JSON.parse(
+  readFileSync('config/lgu.config.json', 'utf8')
+) as { features: Record<string, boolean> };
 
 // Check if API mocking should be enabled
 const shouldMockApis =
@@ -29,9 +36,9 @@ export const test = base.extend({
           status: 200,
           contentType: 'application/json',
           body: JSON.stringify({
-            los_ba_os: {
-              name: 'Los Baños',
-              coordinates: { lat: 14.1763, lon: 121.2219 },
+            hilongos: {
+              name: 'Hilongos',
+              coordinates: { lat: 10.3667, lon: 124.75 },
               weather: [{ icon: '01d', description: 'partly cloudy' }],
               main: {
                 temp: 28,
@@ -76,8 +83,8 @@ export const test = base.extend({
           status: 200,
           contentType: 'application/json',
           body: JSON.stringify({
-            los_ba_os: {
-              name: 'Los Baños',
+            hilongos: {
+              name: 'Hilongos',
               temperature: 28,
               description: 'partly cloudy',
             },

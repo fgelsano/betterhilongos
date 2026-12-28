@@ -21,6 +21,8 @@ import {
 import { Badge } from '@/components/ui/Badge';
 import { Card, CardContent } from '@/components/ui/Card';
 
+import { config } from '@/lib/lguConfig';
+
 import type { Service } from '@/types/servicesTypes';
 
 // Icons
@@ -51,9 +53,14 @@ interface ServiceCardProps {
 
 export default function ServiceCard({ service }: ServiceCardProps) {
   const CategoryIcon = categoryIcons[service.category.slug] || FileTextIcon;
+  // Nothing counts as dated or official until the directory is verified
+  const directoryVerified = config.services.verified;
   const hasValidDate =
-    service.updatedAt && isValid(new Date(service.updatedAt));
-  const isOfficialSource = service.source === 'citizens-charter';
+    directoryVerified &&
+    service.updatedAt &&
+    isValid(new Date(service.updatedAt));
+  const isOfficialSource =
+    directoryVerified && service.source === 'citizens-charter';
   const needsVerification = service.needsVerification === true;
   const isTransaction = service.type === 'transaction';
 
@@ -77,9 +84,15 @@ export default function ServiceCard({ service }: ServiceCardProps) {
             </div>
             <div className='flex flex-wrap items-center justify-end gap-1.5'>
               {/* Source Badge */}
-              <Badge variant={isOfficialSource ? 'success' : 'secondary'} dot>
-                {isOfficialSource ? 'Official' : 'Community'}
-              </Badge>
+              {directoryVerified ? (
+                <Badge variant={isOfficialSource ? 'success' : 'secondary'} dot>
+                  {isOfficialSource ? 'Official' : 'Community'}
+                </Badge>
+              ) : (
+                <Badge variant='warning' dot>
+                  Unverified
+                </Badge>
+              )}
               {/* Online/Walk-in Badge */}
               {service.url ? (
                 <Badge variant='success' dot>

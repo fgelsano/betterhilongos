@@ -46,7 +46,12 @@ jobs:
     # PR-triggered runs never had access to CLOUDFLARE_API_TOKEN (repo secrets
     # are not exposed to pull_request events), so every PR deploy failed.
     # Deploy only on pushes to main; PRs get the Quality Gate above.
-    if: github.event_name == 'push'
+    #
+    # Deployment is paused until Hilongos has its own Cloudflare project.
+    # To turn it on: create a Pages project named `betterhilongos`, replace the
+    # D1 and KV IDs in wrangler.jsonc, add the two CLOUDFLARE_* secrets, then set
+    # the repository variable CLOUDFLARE_DEPLOY_ENABLED to `true`.
+    if: github.event_name == 'push' && vars.CLOUDFLARE_DEPLOY_ENABLED == 'true'
     environment: production
     needs: quality-gate
     permissions:
@@ -79,6 +84,6 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=betterlb
+          command: pages deploy dist --project-name=betterhilongos
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
           wranglerVersion: '4.155.0'

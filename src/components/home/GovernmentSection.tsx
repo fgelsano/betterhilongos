@@ -68,18 +68,24 @@ const GovernmentSection: FC = () => {
           </p>
         </div>
 
-        {/* Quick stats using documented Badge component */}
-        <div className='flex flex-wrap justify-center gap-4 mb-8'>
-          <Badge variant='primary' className='px-4 py-2 text-sm'>
-            {barangayCount} Barangays
-          </Badge>
-          <Badge variant='secondary' className='px-4 py-2 text-sm'>
-            {departmentCount} Departments
-          </Badge>
-          <Badge variant='slate' className='px-4 py-2 text-sm'>
-            Elected Officials
-          </Badge>
-        </div>
+        {/* Quick stats, shown once the directory has entries */}
+        {(barangayCount > 0 || departmentCount > 0) && (
+          <div className='flex flex-wrap justify-center gap-4 mb-8'>
+            {barangayCount > 0 && (
+              <Badge variant='primary' className='px-4 py-2 text-sm'>
+                {barangayCount} Barangays
+              </Badge>
+            )}
+            {departmentCount > 0 && (
+              <Badge variant='secondary' className='px-4 py-2 text-sm'>
+                {departmentCount} Departments
+              </Badge>
+            )}
+            <Badge variant='slate' className='px-4 py-2 text-sm'>
+              Elected Officials
+            </Badge>
+          </div>
+        )}
 
         {/* Using documented CardGrid pattern */}
         <CardGrid columns={3}>

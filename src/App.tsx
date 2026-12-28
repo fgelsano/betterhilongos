@@ -264,7 +264,9 @@ function AppContent() {
             {config.features.transparency && (
               <Route path='/transparency' element={<TransparencyLayout />}>
                 <Route index element={<TransparencyIndex />} />
-                <Route path='financial' element={<FinancialPage />} />
+                {config.features.financialReports && (
+                  <Route path='financial' element={<FinancialPage />} />
+                )}
                 <Route path='procurement' element={<ProcurementPage />} />
                 <Route path='/transparency/infrastructure'>
                   <Route index element={<InfrastructurePage />} />

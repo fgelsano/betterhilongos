@@ -1,7 +1,9 @@
-import { test, expect } from '../test-config';
+import { test, expect, features } from '../test-config';
 import { assertKapwaTokens } from '../utils/kapwa';
 
 test.describe('Financial Transparency Page', () => {
+  test.skip(!features.financialReports, 'Financial reports are disabled');
+
   test.beforeEach(async ({ page }) => {
     // Navigate to financial page before each test
     await page.goto('/transparency/financial');

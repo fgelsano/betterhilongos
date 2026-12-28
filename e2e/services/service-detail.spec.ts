@@ -92,10 +92,10 @@ test.describe('Service Detail Page', () => {
     const externalLinks = page.locator('a[target="_blank"]');
     const externalLinkCount = await externalLinks.count();
 
-    // If external links exist, check they have rel="noreferrer"
+    // If external links exist, check their rel includes noreferrer
     if (externalLinkCount > 0) {
       const firstLink = externalLinks.first();
-      await expect(firstLink).toHaveAttribute('rel', 'noreferrer');
+      await expect(firstLink).toHaveAttribute('rel', /\bnoreferrer\b/);
     }
   });
 

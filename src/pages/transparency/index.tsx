@@ -27,6 +27,7 @@ export default function TransparencyIndex() {
       href: '/transparency/financial',
       color: 'blue',
       badge: 'Financials',
+      enabled: config.features.financialReports,
     },
     {
       title: 'Public Works',
@@ -36,6 +37,7 @@ export default function TransparencyIndex() {
       href: '/transparency/infrastructure',
       color: 'orange',
       badge: 'Monitoring',
+      enabled: true,
     },
     {
       title: 'Procurement',
@@ -45,8 +47,9 @@ export default function TransparencyIndex() {
       href: '/transparency/procurement',
       color: 'blue',
       badge: 'Contracts',
+      enabled: true,
     },
-  ];
+  ].filter(section => section.enabled);
 
   return (
     <div className='animate-in fade-in duration-500'>
@@ -61,17 +64,17 @@ export default function TransparencyIndex() {
               Independent Grassroots Initiative
             </h3>
             <p className='text-sm leading-relaxed text-kapwa-orange-600'>
-              Better LB is <strong>not an official government portal</strong>.
-              We are a volunteer movement mirroring public records to empower
-              citizens with the information they need to engage in local
-              governance.
+              {config.portal.name} is{' '}
+              <strong>not an official government portal</strong>. We are a
+              volunteer movement mirroring public records to empower citizens
+              with the information they need to engage in local governance.
             </p>
           </div>
         </div>
       </div>
 
-      {/* 2. The Three Pillars of Oversight - Using CardGrid */}
-      <CardGrid columns={3}>
+      {/* 2. Pillars of Oversight - Using CardGrid */}
+      <CardGrid columns={sections.length === 2 ? 2 : 3}>
         {sections.map(section => (
           <Link
             key={section.href}
