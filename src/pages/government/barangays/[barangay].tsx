@@ -16,14 +16,24 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/navigation/Breadcrumb';
+import { EmptyState } from '@/components/ui/EmptyState';
 
-import { toTitleCase } from '@/lib/stringUtils';
+import { barangayShortName } from '@/lib/stringUtils';
 
 import barangaysData from '@/data/directory/barangays.json';
 
+interface Barangay {
+  slug: string;
+  barangay_name: string;
+  address?: string;
+  trunkline?: string[];
+  website?: string;
+  officials?: { role: string; name: string }[];
+}
+
 export default function BarangayDetail() {
   const { barangay: slug } = useParams();
-  const barangay = barangaysData.find(b => b.slug === slug);
+  const barangay = (barangaysData as Barangay[]).find(b => b.slug === slug);
 
   if (!barangay)
     return <div className='p-20 text-center'>Barangay not found</div>;
@@ -63,7 +73,7 @@ export default function BarangayDetail() {
           <BreadcrumbSeparator />
           <BreadcrumbItem>
             <BreadcrumbPage>
-              {toTitleCase(barangay.barangay_name.replace('BARANGAY ', ''))}
+              {barangayShortName(barangay.barangay_name)}
             </BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
@@ -88,90 +98,106 @@ export default function BarangayDetail() {
           </h2>
         </div>
 
-        {/* Punong Barangay */}
-        {punongBarangay && (
-          <div className='space-y-2' role='group' aria-label='Chief Executive'>
-            <p className='sr-only'>Chief Executive</p>
-            <p className='text-kapwa-text-disabled pl-1 text-[10px] font-bold tracking-widest uppercase'>
-              Chief Executive
-            </p>
-            <PunongBarangayCard official={punongBarangay} />
-          </div>
-        )}
+        {barangay.officials?.length ? (
+          <>
+            {/* Punong Barangay */}
+            {punongBarangay && (
+              <div
+                className='space-y-2'
+                role='group'
+                aria-label='Chief Executive'
+              >
+                <p className='sr-only'>Chief Executive</p>
+                <p className='text-kapwa-text-disabled pl-1 text-[10px] font-bold tracking-widest uppercase'>
+                  Chief Executive
+                </p>
+                <PunongBarangayCard official={punongBarangay} />
+              </div>
+            )}
 
-        {/* Sangguniang Barangay */}
-        <div
-          className='space-y-2'
-          role='group'
-          aria-label='Sangguniang Barangay'
-        >
-          <p className='sr-only'>Sangguniang Barangay</p>
-          <p className='text-kapwa-text-disabled pl-1 text-[10px] font-bold tracking-widest uppercase'>
-            Sangguniang Barangay
-          </p>
-          <div className='grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'>
-            {kagawads?.map(kagawad => (
-              <OfficialCard
-                key={kagawad.name}
-                official={kagawad}
-                role='Barangay Kagawad'
-                icon={UsersIcon}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Sangguniang Kabataan */}
-        {skOfficials && skOfficials.length > 0 && (
-          <div
-            className='space-y-2'
-            role='group'
-            aria-label='Sangguniang Kabataan'
-          >
-            <p className='sr-only'>Sangguniang Kabataan</p>
-            <p className='text-kapwa-text-disabled pl-1 text-[10px] font-bold tracking-widest uppercase'>
-              Sangguniang Kabataan
-            </p>
-            <div className='grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'>
-              {skOfficials.map(sk => (
-                <OfficialCard
-                  key={sk.name}
-                  official={sk}
-                  role={sk.role.replace('SK ', '')}
-                  icon={GraduationCapIcon}
-                />
-              ))}
+            {/* Sangguniang Barangay */}
+            <div
+              className='space-y-2'
+              role='group'
+              aria-label='Sangguniang Barangay'
+            >
+              <p className='sr-only'>Sangguniang Barangay</p>
+              <p className='text-kapwa-text-disabled pl-1 text-[10px] font-bold tracking-widest uppercase'>
+                Sangguniang Barangay
+              </p>
+              <div className='grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'>
+                {kagawads?.map(kagawad => (
+                  <OfficialCard
+                    key={kagawad.name}
+                    official={kagawad}
+                    role='Barangay Kagawad'
+                    icon={UsersIcon}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
-        )}
 
-        {/* Barangay Administration */}
-        <div
-          className='space-y-2'
-          role='group'
-          aria-label='Barangay Administration'
-        >
-          <p className='sr-only'>Barangay Administration</p>
-          <p className='text-kapwa-text-disabled pl-1 text-[10px] font-bold tracking-widest uppercase'>
-            Barangay Administration
-          </p>
-          <div className='grid grid-cols-1 gap-3 md:grid-cols-2'>
-            {secretary && (
-              <OfficialCard
-                official={secretary}
-                role='Barangay Secretary'
-                icon={Briefcase}
-              />
+            {/* Sangguniang Kabataan */}
+            {skOfficials && skOfficials.length > 0 && (
+              <div
+                className='space-y-2'
+                role='group'
+                aria-label='Sangguniang Kabataan'
+              >
+                <p className='sr-only'>Sangguniang Kabataan</p>
+                <p className='text-kapwa-text-disabled pl-1 text-[10px] font-bold tracking-widest uppercase'>
+                  Sangguniang Kabataan
+                </p>
+                <div className='grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'>
+                  {skOfficials.map(sk => (
+                    <OfficialCard
+                      key={sk.name}
+                      official={sk}
+                      role={sk.role.replace('SK ', '')}
+                      icon={GraduationCapIcon}
+                    />
+                  ))}
+                </div>
+              </div>
             )}
-            {treasurer && (
-              <OfficialCard
-                official={treasurer}
-                role='Barangay Treasurer'
-                icon={Briefcase}
-              />
-            )}
-          </div>
-        </div>
+
+            {/* Barangay Administration */}
+            <div
+              className='space-y-2'
+              role='group'
+              aria-label='Barangay Administration'
+            >
+              <p className='sr-only'>Barangay Administration</p>
+              <p className='text-kapwa-text-disabled pl-1 text-[10px] font-bold tracking-widest uppercase'>
+                Barangay Administration
+              </p>
+              <div className='grid grid-cols-1 gap-3 md:grid-cols-2'>
+                {secretary && (
+                  <OfficialCard
+                    official={secretary}
+                    role='Barangay Secretary'
+                    icon={Briefcase}
+                  />
+                )}
+                {treasurer && (
+                  <OfficialCard
+                    official={treasurer}
+                    role='Barangay Treasurer'
+                    icon={Briefcase}
+                  />
+                )}
+              </div>
+            </div>
+          </>
+        ) : (
+          <EmptyState
+            icon={UsersIcon}
+            title='Officials not listed yet'
+            message='We are still collecting the names of the officials of this barangay. If you know them, you can help.'
+            actionHref='/contribute'
+            actionLabel='Suggest an update'
+          />
+        )}
       </div>
     </div>
   );

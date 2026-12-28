@@ -1,1 +1,206 @@
-[]
+[
+  {
+    "slug": "agutayan",
+    "barangay_name": "BARANGAY AGUTAYAN"
+  },
+  {
+    "slug": "atabay",
+    "barangay_name": "BARANGAY ATABAY"
+  },
+  {
+    "slug": "baas",
+    "barangay_name": "BARANGAY BAAS"
+  },
+  {
+    "slug": "bagong-lipunan",
+    "barangay_name": "BARANGAY BAGONG LIPUNAN"
+  },
+  {
+    "slug": "bagumbayan",
+    "barangay_name": "BARANGAY BAGUMBAYAN"
+  },
+  {
+    "slug": "baliw",
+    "barangay_name": "BARANGAY BALIW"
+  },
+  {
+    "slug": "bantigue",
+    "barangay_name": "BARANGAY BANTIGUE"
+  },
+  {
+    "slug": "bon-ot",
+    "barangay_name": "BARANGAY BON-OT"
+  },
+  {
+    "slug": "bung-aw",
+    "barangay_name": "BARANGAY BUNG-AW"
+  },
+  {
+    "slug": "cacao",
+    "barangay_name": "BARANGAY CACAO"
+  },
+  {
+    "slug": "campina",
+    "barangay_name": "BARANGAY CAMPINA"
+  },
+  {
+    "slug": "catandog-1",
+    "barangay_name": "BARANGAY CATANDOG 1"
+  },
+  {
+    "slug": "catandog-2",
+    "barangay_name": "BARANGAY CATANDOG 2"
+  },
+  {
+    "slug": "central-barangay",
+    "barangay_name": "CENTRAL BARANGAY"
+  },
+  {
+    "slug": "concepcion",
+    "barangay_name": "BARANGAY CONCEPCION"
+  },
+  {
+    "slug": "eastern-barangay",
+    "barangay_name": "EASTERN BARANGAY"
+  },
+  {
+    "slug": "hampangan",
+    "barangay_name": "BARANGAY HAMPANGAN"
+  },
+  {
+    "slug": "himo-aw",
+    "barangay_name": "BARANGAY HIMO-AW"
+  },
+  {
+    "slug": "hitudpan",
+    "barangay_name": "BARANGAY HITUDPAN"
+  },
+  {
+    "slug": "imelda-marcos",
+    "barangay_name": "BARANGAY IMELDA MARCOS"
+  },
+  {
+    "slug": "kang-iras",
+    "barangay_name": "BARANGAY KANG-IRAS"
+  },
+  {
+    "slug": "kangha-as",
+    "barangay_name": "BARANGAY KANGHA-AS"
+  },
+  {
+    "slug": "lamak",
+    "barangay_name": "BARANGAY LAMAK"
+  },
+  {
+    "slug": "libertad",
+    "barangay_name": "BARANGAY LIBERTAD"
+  },
+  {
+    "slug": "liberty",
+    "barangay_name": "BARANGAY LIBERTY"
+  },
+  {
+    "slug": "lunang",
+    "barangay_name": "BARANGAY LUNANG"
+  },
+  {
+    "slug": "magnangoy",
+    "barangay_name": "BARANGAY MAGNANGOY"
+  },
+  {
+    "slug": "manaul",
+    "barangay_name": "BARANGAY MANAUL"
+  },
+  {
+    "slug": "marangog",
+    "barangay_name": "BARANGAY MARANGOG"
+  },
+  {
+    "slug": "matapay",
+    "barangay_name": "BARANGAY MATAPAY"
+  },
+  {
+    "slug": "naval",
+    "barangay_name": "BARANGAY NAVAL"
+  },
+  {
+    "slug": "owak",
+    "barangay_name": "BARANGAY OWAK"
+  },
+  {
+    "slug": "pa-a",
+    "barangay_name": "BARANGAY PA-A"
+  },
+  {
+    "slug": "pontod",
+    "barangay_name": "BARANGAY PONTOD"
+  },
+  {
+    "slug": "proteccion",
+    "barangay_name": "BARANGAY PROTECCION"
+  },
+  {
+    "slug": "san-agustin",
+    "barangay_name": "BARANGAY SAN AGUSTIN"
+  },
+  {
+    "slug": "san-antonio",
+    "barangay_name": "BARANGAY SAN ANTONIO"
+  },
+  {
+    "slug": "san-isidro",
+    "barangay_name": "BARANGAY SAN ISIDRO"
+  },
+  {
+    "slug": "san-juan",
+    "barangay_name": "BARANGAY SAN JUAN"
+  },
+  {
+    "slug": "san-roque",
+    "barangay_name": "BARANGAY SAN ROQUE"
+  },
+  {
+    "slug": "santa-cruz",
+    "barangay_name": "BARANGAY SANTA CRUZ"
+  },
+  {
+    "slug": "santa-margarita",
+    "barangay_name": "BARANGAY SANTA MARGARITA"
+  },
+  {
+    "slug": "santo-nino",
+    "barangay_name": "BARANGAY SANTO NIÑO"
+  },
+  {
+    "slug": "tabunok",
+    "barangay_name": "BARANGAY TABUNOK"
+  },
+  {
+    "slug": "tagnate",
+    "barangay_name": "BARANGAY TAGNATE"
+  },
+  {
+    "slug": "talisay",
+    "barangay_name": "BARANGAY TALISAY"
+  },
+  {
+    "slug": "tambis",
+    "barangay_name": "BARANGAY TAMBIS"
+  },
+  {
+    "slug": "tejero",
+    "barangay_name": "BARANGAY TEJERO"
+  },
+  {
+    "slug": "tuguipa",
+    "barangay_name": "BARANGAY TUGUIPA"
+  },
+  {
+    "slug": "utanan",
+    "barangay_name": "BARANGAY UTANAN"
+  },
+  {
+    "slug": "western-barangay",
+    "barangay_name": "WESTERN BARANGAY"
+  }
+]

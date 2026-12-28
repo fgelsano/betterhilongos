@@ -1,1 +1,78 @@
-[]
+[
+  {
+    "slug": "office-of-the-secretary-to-the-sanggunian",
+    "office_name": "OFFICE OF THE SECRETARY TO THE SANGGUNIAN",
+    "address": "Legislative Building, Western Barangay",
+    "trunkline": ["(053) 567-9704"],
+    "website": "https://sbhilongos.com",
+    "email": "hilongossb@gmail.com",
+    "department_head": {
+      "name": "CATHERINE A. FABULAR",
+      "contact": null,
+      "email": null
+    }
+  },
+  {
+    "slug": "local-civil-registry-office",
+    "office_name": "LOCAL CIVIL REGISTRY OFFICE",
+    "address": null,
+    "trunkline": null,
+    "website": null,
+    "email": null,
+    "department_head": null
+  },
+  {
+    "slug": "municipal-mdrrmo-office",
+    "office_name": "MUNICIPAL DISASTER RISK REDUCTION AND MANAGEMENT OFFICE",
+    "address": null,
+    "trunkline": null,
+    "website": null,
+    "email": null,
+    "department_head": null
+  },
+  {
+    "slug": "municipal-engineering-office",
+    "office_name": "MUNICIPAL ENGINEERING OFFICE",
+    "address": null,
+    "trunkline": null,
+    "website": null,
+    "email": null,
+    "department_head": null
+  },
+  {
+    "slug": "municipal-general-services-office",
+    "office_name": "MUNICIPAL GENERAL SERVICES UNIT",
+    "address": null,
+    "trunkline": null,
+    "website": null,
+    "email": null,
+    "department_head": null
+  },
+  {
+    "slug": "municipal-health-office",
+    "office_name": "MUNICIPAL HEALTH OFFICE",
+    "address": null,
+    "trunkline": null,
+    "website": null,
+    "email": null,
+    "department_head": null
+  },
+  {
+    "slug": "municipal-social-welfare-and-development-office",
+    "office_name": "MUNICIPAL SOCIAL WELFARE AND DEVELOPMENT OFFICE",
+    "address": null,
+    "trunkline": null,
+    "website": null,
+    "email": null,
+    "department_head": null
+  },
+  {
+    "slug": "municipal-treasurers-office",
+    "office_name": "MUNICIPAL TREASURER'S OFFICE",
+    "address": null,
+    "trunkline": null,
+    "website": null,
+    "email": null,
+    "department_head": null
+  }
+]

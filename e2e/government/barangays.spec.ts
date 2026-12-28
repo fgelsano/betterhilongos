@@ -3,7 +3,7 @@ import { breadcrumb, expectSkipLink } from '../utils/checks';
 import { assertKapwaTokens } from '../utils/kapwa';
 
 const cards = (page: Page) =>
-  page.getByRole('link', { name: /^View profile of Barangay/ });
+  page.getByRole('link', { name: /^View profile of/ });
 
 test.describe('Barangays Index Page', () => {
   test.beforeEach(async ({ page }) => {
@@ -15,8 +15,8 @@ test.describe('Barangays Index Page', () => {
   });
 
   test('barangays index displays all barangay cards', async ({ page }) => {
-    await expect(cards(page)).toHaveCount(3);
-    await expect(page.getByText('3 component barangays')).toBeVisible();
+    await expect(cards(page)).toHaveCount(4);
+    await expect(page.getByText('4 component barangays')).toBeVisible();
 
     await expect(cards(page).first()).toContainText('Sample East');
     await expect(cards(page).first()).toContainText('Sample East Captain');
@@ -31,7 +31,7 @@ test.describe('Barangays Index Page', () => {
     await expect(cards(page)).toContainText('Sample West');
 
     await search.fill('');
-    await expect(cards(page)).toHaveCount(3);
+    await expect(cards(page)).toHaveCount(4);
   });
 
   test('barangay card opens its detail page', async ({ page }) => {
@@ -41,6 +41,23 @@ test.describe('Barangays Index Page', () => {
       page.getByRole('heading', { level: 1, name: 'Barangay Sample East' })
     ).toBeVisible();
   });
+});
+
+test('barangay without officials says they are not listed yet', async ({
+  page,
+}) => {
+  await open(page, '/government/barangays/sample-upland-barangay');
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: 'Sample Upland Barangay',
+      exact: true,
+    })
+  ).toBeVisible();
+  await expect(page.getByText('Officials not listed yet')).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Suggest an update' })
+  ).toHaveAttribute('href', '/contribute');
 });
 
 test.describe('Barangay Detail Page', () => {

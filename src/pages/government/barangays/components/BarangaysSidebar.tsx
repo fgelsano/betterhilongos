@@ -9,7 +9,7 @@ import {
   SidebarList,
 } from '@/components/navigation/SidebarNavigation';
 
-import { formatGovName } from '@/lib/stringUtils';
+import { barangayShortName } from '@/lib/stringUtils';
 
 import barangaysData from '@/data/directory/barangays.json';
 
@@ -21,11 +21,15 @@ export default function BarangaysSidebar() {
     <SidebarContainer title='Barangays'>
       <SidebarList>
         {barangaysData
-          .sort((a, b) => a.barangay_name.localeCompare(b.barangay_name))
+          .map(brgy => ({
+            slug: brgy.slug,
+            name: barangayShortName(brgy.barangay_name),
+          }))
+          .sort((a, b) => a.name.localeCompare(b.name))
           .map(brgy => (
             <SidebarItem
               key={brgy.slug}
-              label={formatGovName(brgy.barangay_name, 'barangay')}
+              label={brgy.name}
               icon={MapPinIcon}
               isActive={activeSlug === brgy.slug}
               onClick={() =>

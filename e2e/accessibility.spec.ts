@@ -12,6 +12,7 @@ const PAGES = [
   '/government/departments/municipal-health-office',
   '/government/barangays',
   '/government/barangays/sample-east',
+  '/government/barangays/sample-upland-barangay',
   '/transparency',
   '/transparency/infrastructure',
   '/transparency/infrastructure/SAMPLE-0001',

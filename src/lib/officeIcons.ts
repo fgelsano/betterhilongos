@@ -44,6 +44,7 @@ export const officeIcons: Record<string, LucideIcon> = {
   'municipal-engineering-office': HardHat,
   'municipal-assessors-office': LandPlot,
   'municipal-social-welfare-development-office': HandHelping,
+  'municipal-social-welfare-and-development-office': HandHelping,
   'municipal-environment-and-natural-resources-office': TreePine,
   'municipal-treasurers-office': Wallet,
   'public-information-office': Megaphone,

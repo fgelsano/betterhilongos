@@ -8,17 +8,32 @@ import { PageHero } from '@/components/layout/PageLayouts';
 import { Card, CardContent } from '@/components/ui/Card';
 import SearchInput from '@/components/ui/SearchInput';
 
-import { toTitleCase } from '@/lib/stringUtils';
+import {
+  barangayShortName,
+  barangayTitle,
+  toTitleCase,
+} from '@/lib/stringUtils';
 import { lguLabels } from '@/lib/lguLabels';
 
 import barangaysData from '@/data/directory/barangays.json';
 
+interface Barangay {
+  slug: string;
+  barangay_name: string;
+  trunkline?: string[];
+  officials?: { role: string; name: string }[];
+}
+
 export default function BarangaysIndex() {
   const [search, setSearch] = useState('');
 
-  const filtered = barangaysData
+  const filtered = (barangaysData as Barangay[])
     .filter(b => b.barangay_name.toLowerCase().includes(search.toLowerCase()))
-    .sort((a, b) => a.barangay_name.localeCompare(b.barangay_name));
+    .sort((a, b) =>
+      barangayShortName(a.barangay_name).localeCompare(
+        barangayShortName(b.barangay_name)
+      )
+    );
 
   return (
     <>
@@ -45,7 +60,7 @@ export default function BarangaysIndex() {
               key={brgy.slug}
               to={brgy.slug}
               className='group block h-full'
-              aria-label={`View profile of Barangay ${brgy.barangay_name}`}
+              aria-label={`View profile of ${barangayTitle(brgy.barangay_name)}`}
             >
               <Card
                 hover
@@ -60,12 +75,10 @@ export default function BarangaysIndex() {
                     </div>
                     <div className='min-w-0 flex-1'>
                       <h3 className='group-hover:text-kapwa-text-brand text-kapwa-text-strong text-base leading-tight font-bold transition-colors'>
-                        {toTitleCase(
-                          brgy.barangay_name.replace('BARANGAY ', '')
-                        )}
+                        {barangayShortName(brgy.barangay_name)}
                       </h3>
                       <p className='text-kapwa-text-disabled mt-0.5 text-[10px] font-bold tracking-widest uppercase'>
-                        Official Barangay Profile
+                        Barangay Profile
                       </p>
                     </div>
                     <ArrowRight className='group-hover:text-kapwa-text-link text-kapwa-text-support mt-1 h-4 w-4 transition-all' />

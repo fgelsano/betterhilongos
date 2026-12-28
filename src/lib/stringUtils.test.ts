@@ -1,7 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Test code uses any for mock data which is acceptable in test context
 import { describe, it, expect } from 'vitest';
-import { formatGovName, toTitleCase } from './stringUtils';
+import {
+  barangayShortName,
+  barangayTitle,
+  formatGovName,
+  toTitleCase,
+} from './stringUtils';
 
 describe('formatGovName() - government name formatter', () => {
   describe('department type', () => {
@@ -143,5 +148,16 @@ describe('toTitleCase() - title case formatter', () => {
   it('handles acronym after minor word', () => {
     const result = toTitleCase('CITY OF BFP');
     expect(result).toBe('City of BFP');
+  });
+});
+
+describe('barangay names', () => {
+  it.each([
+    ['BARANGAY PA-A', 'Pa-a', 'Barangay Pa-a'],
+    ['BARANGAY SANTO NIÑO', 'Santo Niño', 'Barangay Santo Niño'],
+    ['CENTRAL BARANGAY', 'Central Barangay', 'Central Barangay'],
+  ])('%s', (name, shortName, title) => {
+    expect(barangayShortName(name)).toBe(shortName);
+    expect(barangayTitle(name)).toBe(title);
   });
 });

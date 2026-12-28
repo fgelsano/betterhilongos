@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import barangays from '@/data/directory/barangays.json';
+import departments from '@/data/directory/departments.json';
+import executive from '@/data/directory/executive.json';
+import legislative from '@/data/directory/legislative.json';
 import highlights from '@/data/about/highlights.json';
 import history from '@/data/about/history.json';
 import { footerNavigation, mainNavigation } from '@/data/navigation';
@@ -71,5 +75,18 @@ describe('interface text', () => {
       ...footerNavigation.socialLinks,
     ];
     links.forEach(link => expect(link.href).toBeTruthy());
+  });
+});
+
+describe('government directory', () => {
+  const directory = { barangays, departments, executive, legislative };
+
+  it('has no template names', () => {
+    expect(JSON.stringify(directory)).not.toMatch(TEMPLATE_NAMES);
+  });
+
+  it.each(Object.entries(directory))('%s have unique slugs', (_name, items) => {
+    const slugs = items.map(item => item.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
   });
 });

@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "slug": "office-of-the-mayor",
+    "name": "MANUEL R. VILLAHERMOSA",
+    "role": "Municipal Mayor",
+    "isElected": true,
+    "office": "Office of the Mayor"
+  },
+  {
+    "slug": "office-of-the-vice-mayor",
+    "name": "ALBERT R. VILLAHERMOSA",
+    "role": "Municipal Vice Mayor",
+    "isElected": true,
+    "office": "Office of the Vice Mayor"
+  }
+]
