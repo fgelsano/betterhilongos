@@ -144,6 +144,7 @@ export default function ErrorLog() {
         </div>
         <div className='flex items-center gap-3'>
           <select
+            aria-label='Stage'
             value={filter}
             onChange={e => setFilter(e.target.value)}
             className='border-kapwa-border-weak bg-kapwa-bg-surface rounded-md border px-3 py-2 text-sm'

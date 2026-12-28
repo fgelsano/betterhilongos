@@ -117,24 +117,29 @@ describe('getRandomNumber() - random number generation', () => {
 });
 
 describe('toTelUri() - phone number to tel: URI conversion', () => {
-  it('converts local 7-digit number with area code 049', () => {
-    const result = toTelUri('530-2981');
-    expect(result).toBe('tel:+63495302981');
+  it('converts local 7-digit number with the configured area code', () => {
+    const result = toTelUri('555-0101');
+    expect(result).toBe('tel:+63535550101');
   });
 
   it('handles number with extension keyword', () => {
-    const result = toTelUri('530-2981 ext 3000');
-    expect(result).toBe('tel:+63495302981');
+    const result = toTelUri('555-0101 ext 3000');
+    expect(result).toBe('tel:+63535550101');
   });
 
   it('handles number with comma extension separator', () => {
-    const result = toTelUri('530-2981, 3000');
-    expect(result).toBe('tel:+63495302981');
+    const result = toTelUri('555-0101, 3000');
+    expect(result).toBe('tel:+63535550101');
   });
 
-  it('converts 9-digit number starting with 049', () => {
-    const result = toTelUri('049 536 7965');
-    expect(result).toBe('tel:+63495367965');
+  it('converts landline number that has its area code', () => {
+    const result = toTelUri('053 555 0101');
+    expect(result).toBe('tel:+63535550101');
+  });
+
+  it('keeps an area code from another province', () => {
+    const result = toTelUri('(049) 555-0101');
+    expect(result).toBe('tel:+63495550101');
   });
 
   it('converts 11-digit mobile number starting with 0', () => {
@@ -143,13 +148,13 @@ describe('toTelUri() - phone number to tel: URI conversion', () => {
   });
 
   it('handles various extension formats', () => {
-    const result = toTelUri('530-2981 ex 3000');
-    expect(result).toBe('tel:+63495302981');
+    const result = toTelUri('555-0101 ex 3000');
+    expect(result).toBe('tel:+63535550101');
   });
 
   it('handles "x" extension format', () => {
-    const result = toTelUri('530-2981 x3000');
-    expect(result).toBe('tel:+63495302981');
+    const result = toTelUri('555-0101 x3000');
+    expect(result).toBe('tel:+63535550101');
   });
 
   it('returns null for null input', () => {
@@ -168,13 +173,13 @@ describe('toTelUri() - phone number to tel: URI conversion', () => {
   });
 
   it('handles 7-digit number with spaces', () => {
-    const result = toTelUri('530 2981');
-    expect(result).toBe('tel:+63495302981');
+    const result = toTelUri('555 0101');
+    expect(result).toBe('tel:+63535550101');
   });
 
   it('handles 9-digit number with hyphens', () => {
-    const result = toTelUri('049-536-7965');
-    expect(result).toBe('tel:+63495367965');
+    const result = toTelUri('053-555-0101');
+    expect(result).toBe('tel:+63535550101');
   });
 
   it('handles mobile number with hyphens', () => {

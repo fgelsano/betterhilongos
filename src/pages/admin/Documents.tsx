@@ -216,6 +216,7 @@ export default function AdminDocuments() {
           </div>
 
           <select
+            aria-label='Document type'
             value={typeFilter}
             onChange={e => {
               setTypeFilter(e.target.value as TypeFilter);
@@ -230,6 +231,7 @@ export default function AdminDocuments() {
           </select>
 
           <select
+            aria-label='Status'
             value={statusFilter}
             onChange={e => {
               setStatusFilter(e.target.value as StatusFilter);
@@ -245,6 +247,7 @@ export default function AdminDocuments() {
           </select>
 
           <select
+            aria-label='Review state'
             value={reviewFilter}
             onChange={e => {
               setReviewFilter(e.target.value as ReviewFilter);

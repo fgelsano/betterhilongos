@@ -275,8 +275,11 @@ export default function AdminDashboard() {
                   {action.description}
                 </p>
               </CardContent>
-              <Link to={action.link} className='px-4'>
-                <ArrowRight className='text-kapwa-text-disabled h-5 w-5' />
+              <Link to={action.link} aria-label={action.title} className='px-4'>
+                <ArrowRight
+                  className='text-kapwa-text-disabled h-5 w-5'
+                  aria-hidden='true'
+                />
               </Link>
             </Card>
           ))}

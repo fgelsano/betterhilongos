@@ -38,11 +38,13 @@
     },
     "weather": {
       "defaultCity": "Hilongos"
-    }
+    },
+    "phoneAreaCode": "53"
   },
   "transparency": {
     "procurement": {
-      "organizationName": "MUNICIPALITY OF HILONGOS, LEYTE"
+      "organizationName": "MUNICIPALITY OF HILONGOS, LEYTE",
+      "externalDashboard": "https://transparency.bettergov.ph/organizations/"
     },
     "infrastructure": {
       "searchString": "Hilongos",

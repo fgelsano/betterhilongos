@@ -3,6 +3,7 @@ import { GlobeIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 
 import { toTitleCase } from '@/lib/stringUtils';
+import { toTelUri } from '@/lib/utils';
 import { lguLabels } from '@/lib/lguLabels';
 
 interface BarangayHeaderProps {
@@ -53,7 +54,7 @@ export function BarangayHeader({ barangay }: BarangayHeaderProps) {
       <div className='flex flex-col gap-4 text-sm md:flex-row md:gap-6'>
         {contactValue && (
           <a
-            href={`tel:${contactValue}`}
+            href={toTelUri(contactValue) ?? `tel:${contactValue}`}
             className='text-kapwa-text-support hover:text-kapwa-text-brand flex items-center gap-2 transition-colors'
           >
             <PhoneIcon aria-hidden='true' className='h-4 w-4' />
