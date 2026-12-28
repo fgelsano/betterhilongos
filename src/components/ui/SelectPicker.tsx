@@ -131,6 +131,8 @@ const SelectPicker = ({
     };
   }, [isOpen]);
 
+  const canClear = clearable && selectedOptions.length > 0 && !disabled;
+
   const sizes = { sm: 'h-9 text-sm', md: 'h-11 text-base', lg: 'h-14 text-lg' };
 
   return (
@@ -161,6 +163,7 @@ const SelectPicker = ({
         <span
           className={cn(
             'truncate',
+            canClear && 'pr-7',
             selectedOptions.length > 0
               ? 'text-kapwa-text-strong'
               : 'text-kapwa-text-disabled'
@@ -170,25 +173,24 @@ const SelectPicker = ({
             ? selectedOptions.map(o => o.label).join(', ')
             : placeholder}
         </span>
-        <div className='flex items-center space-x-1'>
-          {clearable && selectedOptions.length > 0 && !disabled && (
-            <button
-              type='button'
-              className='hover:bg-kapwa-bg-hover rounded-full p-1 transition-colors'
-              onClick={handleClear}
-              aria-label='Clear selection'
-            >
-              <XIcon className='text-kapwa-text-disabled h-4 w-4' />
-            </button>
+        <ChevronDownIcon
+          className={cn(
+            'text-kapwa-text-disabled h-4 w-4 shrink-0 transition-transform duration-200',
+            isOpen && 'rotate-180'
           )}
-          <ChevronDownIcon
-            className={cn(
-              'text-kapwa-text-disabled h-4 w-4 transition-transform duration-200',
-              isOpen && 'rotate-180'
-            )}
-          />
-        </div>
+        />
       </button>
+
+      {canClear && (
+        <button
+          type='button'
+          className='hover:bg-kapwa-bg-hover absolute top-1/2 right-8 -translate-y-1/2 rounded-full p-1 transition-colors'
+          onClick={handleClear}
+          aria-label='Clear selection'
+        >
+          <XIcon className='text-kapwa-text-disabled h-4 w-4' />
+        </button>
+      )}
 
       {isOpen && (
         <div

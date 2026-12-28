@@ -161,6 +161,7 @@ const SearchPage: FC = () => {
                 Type
               </h4>
               <select
+                aria-label='Type'
                 value={typeFilter}
                 onChange={e => setTypeFilter(e.target.value)}
                 className='border-kapwa-border-weak bg-kapwa-bg-surface text-kapwa-text-strong w-full rounded-lg border p-2 text-sm focus:border-kapwa-border-focus focus:outline-none focus:ring-2 focus:ring-kapwa-border-focus/20'
@@ -176,6 +177,7 @@ const SearchPage: FC = () => {
                 Category
               </h4>
               <select
+                aria-label='Category'
                 value={categoryFilter}
                 onChange={e => setCategoryFilter(e.target.value)}
                 className='border-kapwa-border-weak bg-kapwa-bg-surface text-kapwa-text-strong w-full rounded-lg border p-2 text-sm focus:border-kapwa-border-focus focus:outline-none focus:ring-2 focus:ring-kapwa-border-focus/20'

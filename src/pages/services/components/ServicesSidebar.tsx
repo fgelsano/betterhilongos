@@ -3,6 +3,7 @@ import { FileText, PlusCircle } from 'lucide-react';
 import {
   SidebarContainer,
   SidebarItem,
+  SidebarList,
 } from '@/components/navigation/SidebarNavigation';
 
 import { scrollToTop } from '@/lib/scrollUtils';
@@ -23,30 +24,32 @@ export default function ServicesSidebar({
   return (
     <div className='space-y-6'>
       <SidebarContainer title='Categories'>
-        {/* Special "All Services" item */}
-        <SidebarItem
-          label='All Services'
-          icon={FileText}
-          isActive={selectedCategorySlug === 'all'}
-          onClick={() => {
-            scrollToTop();
-            handleCategoryChange('all');
-          }}
-        />
-
-        {/* Dynamic Categories */}
-        {serviceCategories.categories.map(category => (
+        <SidebarList>
+          {/* Special "All Services" item */}
           <SidebarItem
-            key={category.slug}
-            label={category.name}
-            icon={getCategoryIconBySlug(category.slug)}
-            isActive={selectedCategorySlug === category.slug}
+            label='All Services'
+            icon={FileText}
+            isActive={selectedCategorySlug === 'all'}
             onClick={() => {
               scrollToTop();
-              handleCategoryChange(category.slug);
+              handleCategoryChange('all');
             }}
           />
-        ))}
+
+          {/* Dynamic Categories */}
+          {serviceCategories.categories.map(category => (
+            <SidebarItem
+              key={category.slug}
+              label={category.name}
+              icon={getCategoryIconBySlug(category.slug)}
+              isActive={selectedCategorySlug === category.slug}
+              onClick={() => {
+                scrollToTop();
+                handleCategoryChange(category.slug);
+              }}
+            />
+          ))}
+        </SidebarList>
       </SidebarContainer>
       <div className='p-5 mt-8 space-y-4 rounded-2xl border-2 shadow-sm border-kapwa-orange-100 bg-kapwa-bg-accent-orange-weak/30'>
         <div className='flex gap-3 items-center'>

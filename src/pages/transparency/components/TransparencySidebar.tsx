@@ -3,6 +3,7 @@ import { CreditCard, Hammer, Truck } from 'lucide-react';
 import {
   SidebarContainer,
   SidebarItem,
+  SidebarList,
 } from '@/components/navigation/SidebarNavigation';
 import { config } from '@/lib/lguConfig';
 
@@ -29,14 +30,16 @@ const sections = [
 export default function TransparencySidebar() {
   return (
     <SidebarContainer title='Transparency'>
-      {sections.map(section => (
-        <SidebarItem
-          key={section.slug}
-          label={section.name}
-          icon={section.icon}
-          path={`${section.slug}`}
-        />
-      ))}
+      <SidebarList>
+        {sections.map(section => (
+          <SidebarItem
+            key={section.slug}
+            label={section.name}
+            icon={section.icon}
+            path={`${section.slug}`}
+          />
+        ))}
+      </SidebarList>
     </SidebarContainer>
   );
 }

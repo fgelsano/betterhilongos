@@ -3,6 +3,7 @@ import { Trophy, Users, Wallet } from 'lucide-react';
 import {
   SidebarContainer,
   SidebarItem,
+  SidebarList,
 } from '@/components/navigation/SidebarNavigation';
 
 export default function StatisticsSidebar() {
@@ -29,11 +30,11 @@ export default function StatisticsSidebar() {
 
   return (
     <SidebarContainer title='City Statistics'>
-      <ul className='space-y-1'>
+      <SidebarList>
         {sections.map(section => (
           <SidebarItem key={section.path} {...section} />
         ))}
-      </ul>
+      </SidebarList>
     </SidebarContainer>
   );
 }

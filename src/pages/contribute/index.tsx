@@ -30,6 +30,7 @@ export default function ContributePage() {
       </Breadcrumb>
 
       <ModuleHeader
+        headingLevel={1}
         title={`Contribute to ${config.portal.name}`}
         description='Help us keep the service directory accurate and up-to-date.'
       />

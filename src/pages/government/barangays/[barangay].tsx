@@ -73,7 +73,7 @@ export default function BarangayDetail() {
       <BarangayHeader barangay={barangay} />
 
       {/* --- OFFICIALS SECTION (Unified) --- */}
-      <main id='main-content' className='space-y-6'>
+      <div className='space-y-6'>
         {/* Section Header */}
         <div className='border-kapwa-border-weak flex items-center gap-2 border-b pb-3'>
           <UsersIcon
@@ -172,7 +172,7 @@ export default function BarangayDetail() {
             )}
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

@@ -306,14 +306,13 @@ describe('Card Component', () => {
       expect(screen.getByText('Card 2')).toBeInTheDocument();
     });
 
-    it('has list role', () => {
+    it('has no list role, because cards are not list items', () => {
       render(
         <CardGrid>
           <Card>Card</Card>
         </CardGrid>
       );
-      const grid = screen.getByRole('list');
-      expect(grid).toBeInTheDocument();
+      expect(screen.queryByRole('list')).not.toBeInTheDocument();
     });
   });
 
@@ -329,14 +328,13 @@ describe('Card Component', () => {
       expect(screen.getByText('Card 2')).toBeInTheDocument();
     });
 
-    it('has list role', () => {
-      const { container } = render(
+    it('has no list role, because cards are not list items', () => {
+      render(
         <CardList>
           <Card>Card</Card>
         </CardList>
       );
-      const list = container.querySelector('[role="list"]');
-      expect(list).toBeInTheDocument();
+      expect(screen.queryByRole('list')).not.toBeInTheDocument();
     });
   });
 

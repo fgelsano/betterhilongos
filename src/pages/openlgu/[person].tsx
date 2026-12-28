@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+
 import { Link, useOutletContext, useParams } from 'react-router-dom';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -219,7 +221,7 @@ export default function PersonDetail() {
           {breadcrumbs.map((crumb, index) => {
             const isLast = index === breadcrumbs.length - 1;
             return (
-              <div key={crumb.href} className='flex items-center gap-2'>
+              <Fragment key={crumb.href}>
                 {index === 0 ? (
                   <BreadcrumbItem>
                     <BreadcrumbHome href={crumb.href} />
@@ -238,7 +240,7 @@ export default function PersonDetail() {
                     </BreadcrumbItem>
                   </>
                 )}
-              </div>
+              </Fragment>
             );
           })}
         </BreadcrumbList>

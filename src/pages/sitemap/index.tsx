@@ -161,7 +161,7 @@ const SitemapPage: FC = () => {
               Can&apos;t find what you&apos;re looking for? Try using our{' '}
               <Link
                 to='/search'
-                className='text-kapwa-text-brand hover:underline'
+                className='text-kapwa-text-brand underline hover:no-underline'
               >
                 search feature
               </Link>

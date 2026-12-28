@@ -73,6 +73,7 @@ export function PaginationControls({
         <div className='flex items-center gap-2'>
           <span>Rows:</span>
           <select
+            aria-label='Rows per page'
             value={resultsPerPage}
             onChange={e => onResultsPerPageChange(Number(e.target.value))}
             className='focus:border-kapwa-border-brand focus:ring-kapwa-border-brand border-kapwa-border-weak bg-kapwa-bg-surface text-kapwa-text-support h-8 rounded-lg text-xs font-medium'
@@ -87,12 +88,16 @@ export function PaginationControls({
       </div>
 
       {/* Right: Navigation Buttons */}
-      <nav className='isolate flex items-center gap-1 rounded-md shadow-sm'>
+      <nav
+        aria-label='Pagination'
+        className='isolate flex items-center gap-1 rounded-md shadow-sm'
+      >
         <Button
           variant='outline'
           size='sm'
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
+          aria-label='Previous page'
           className='h-8 w-8 p-0'
         >
           <ChevronLeft className='h-4 w-4' />
@@ -110,6 +115,7 @@ export function PaginationControls({
             ) : (
               <button
                 key={idx}
+                aria-current={currentPage === page ? 'page' : undefined}
                 onClick={() => onPageChange(page as number)}
                 className={`h-8 w-8 rounded-lg text-xs font-bold transition-colors ${
                   currentPage === page
@@ -128,6 +134,7 @@ export function PaginationControls({
           size='sm'
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
+          aria-label='Next page'
           className='h-8 w-8 p-0'
         >
           <ChevronRight className='h-4 w-4' />
