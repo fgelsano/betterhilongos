@@ -154,7 +154,7 @@ export default function LegislationDocument() {
                   <Link
                     key={author.id}
                     to={`/openlgu/person/${author.id}`}
-                    className='hover:border-kapwa-border-brand hover:bg-kapwa-bg-surface-brand border-kapwa-border-weak bg-kapwa-bg-surface inline-flex min-h-[44px] items-center gap-3 rounded-full border px-4 py-2 transition-all'
+                    className='hover:border-kapwa-border-brand hover:bg-kapwa-bg-surface-brand-active border-kapwa-border-weak bg-kapwa-bg-surface inline-flex min-h-[44px] items-center gap-3 rounded-full border px-4 py-2 transition-all'
                   >
                     <div
                       className='bg-kapwa-bg-active text-kapwa-text-support flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold'

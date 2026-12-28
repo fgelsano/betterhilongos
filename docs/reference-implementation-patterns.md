@@ -654,7 +654,7 @@ Deploy Job (only runs after quality gate)
 
 ```yaml
 e2e:                # Everything except @a11y, in Chromium
-e2e-accessibility:  # @a11y tag: axe rules for WCAG 2.1 A and AA, except color contrast
+e2e-accessibility:  # @a11y tag: axe rules for WCAG 2.1 A and AA, color contrast included
 ```
 
 ### Security Posture

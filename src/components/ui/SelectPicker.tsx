@@ -223,7 +223,7 @@ const SelectPicker = ({
                     key={option.value}
                     className={cn(
                       'cursor-pointer px-3 py-2 text-sm transition-colors',
-                      'hover:bg-kapwa-bg-surface-brand hover:text-kapwa-text-brand',
+                      'hover:bg-kapwa-bg-surface-brand-active hover:text-kapwa-text-brand',
                       selectedOptions.some(o => o.value === option.value) &&
                         'bg-kapwa-bg-brand-weak text-kapwa-text-brand-bold'
                     )}

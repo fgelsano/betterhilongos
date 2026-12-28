@@ -34,11 +34,7 @@ const PAGES = [
   '/admin/review-queue',
 ];
 
-/**
- * WCAG 2.1 A and AA rules on every page, except colour contrast. Many Kapwa
- * text colours are lighter than AA allows, which needs a design decision
- * first. Remove the exception once the palette is fixed.
- */
+/** WCAG 2.1 A and AA rules, including colour contrast, on every page */
 for (const path of PAGES) {
   test(`${path} passes accessibility checks @a11y`, async ({ page }) => {
     await open(page, path);
@@ -46,7 +42,6 @@ for (const path of PAGES) {
 
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-      .disableRules(['color-contrast'])
       .analyze();
     expect(
       violations.flatMap(({ id, nodes }) =>

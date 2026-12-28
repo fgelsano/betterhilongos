@@ -38,12 +38,11 @@ const JoinUs: FC = () => {
                 <UsersIcon className='text-kapwa-text-inverse h-12 w-12' />
               </div>
             </div>
-            <h1 className='text-kapwa-text-strong kapwa-heading-xl font-extrabold leading-tight'>
-              Join the{' '}
-              <span className='text-kapwa-text-accent-yellow'>#CivicTech</span>{' '}
+            <h1 className='text-kapwa-text-inverse kapwa-heading-xl font-extrabold leading-tight'>
+              Join the <span className='text-kapwa-yellow-300'>#CivicTech</span>{' '}
               Revolution
             </h1>
-            <p className='mb-8 kapwa-body leading-relaxed text-kapwa-text-inverse/80'>
+            <p className='mb-8 kapwa-body leading-relaxed text-kapwa-text-inverse'>
               Together with industry veterans, we&apos;re building{' '}
               <strong>{config.portal.name}</strong> — making government
               transparent, efficient, and accessible to every Filipino.
@@ -197,12 +196,12 @@ const JoinUs: FC = () => {
             </h2>
             <div className='rounded-3xl border border-white/20 bg-linear-to-r from-white/20 to-white/10 p-10 shadow-2xl backdrop-blur-lg md:p-16'>
               <blockquote className='space-y-8 text-center kapwa-heading-lg leading-relaxed font-bold'>
-                <p className='kapwa-heading-xl font-black tracking-wider text-kapwa-text-accent-yellow uppercase'>
+                <p className='kapwa-heading-xl font-black tracking-wider text-kapwa-yellow-300 uppercase'>
                   &ldquo;WE&apos;RE ANGRY. YOU&apos;RE ANGRY.&rdquo;
                 </p>
                 <p className='text-kapwa-text-inverse text-xl md:text-2xl'>
                   But we can contribute in our own ways —{' '}
-                  <strong className='text-kapwa-text-accent-yellow'>
+                  <strong className='text-kapwa-yellow-300'>
                     NO MATTER HOW LITTLE IT IS.
                   </strong>
                 </p>
@@ -213,7 +212,7 @@ const JoinUs: FC = () => {
                   </span>{' '}
                   together.
                 </p>
-                <p className='text-xl font-black text-kapwa-text-accent-orange uppercase md:text-2xl'>
+                <p className='text-xl font-black text-kapwa-orange-300 uppercase md:text-2xl'>
                   GRASSROOTS STYLE. OPEN SOURCE. NO PERMISSION NEEDED.
                 </p>
                 <p className='text-kapwa-text-inverse text-lg md:text-xl'>
@@ -223,7 +222,7 @@ const JoinUs: FC = () => {
                 </p>
                 <p className='text-kapwa-text-inverse text-lg md:text-xl'>
                   We will keep building{' '}
-                  <strong className='text-kapwa-text-accent-yellow'>
+                  <strong className='text-kapwa-yellow-300'>
                     RELENTLESSLY
                   </strong>{' '}
                   without anyone&apos;s permission. Open source, public,{' '}
@@ -231,7 +230,7 @@ const JoinUs: FC = () => {
                 </p>
               </blockquote>
               <div className='mt-12 border-t-2 border-kapwa-border-accent-yellow pt-8'>
-                <p className='text-xl font-black tracking-wide text-kapwa-text-accent-yellow uppercase md:text-2xl'>
+                <p className='text-xl font-black tracking-wide text-kapwa-yellow-300 uppercase md:text-2xl'>
                   WE&apos;RE LOOKING FOR PEOPLE SMARTER THAN US!
                 </p>
               </div>
@@ -254,7 +253,7 @@ const JoinUs: FC = () => {
             <h2 className='text-kapwa-text-inverse mb-6 kapwa-heading-lg font-bold'>
               Ready to Make a Difference?
             </h2>
-            <p className='mb-8 text-xl text-kapwa-text-inverse/80'>
+            <p className='mb-8 text-xl text-kapwa-text-inverse'>
               Join our community of builders, dreamers, and changemakers.
               Together, we&apos;ll create the government technology the
               Philippines deserves.
@@ -289,7 +288,7 @@ const JoinUs: FC = () => {
             </div>
 
             <div className='mt-8 border-t border-white/20 pt-6'>
-              <p className='text-sm text-kapwa-text-inverse/80'>
+              <p className='text-sm text-kapwa-text-inverse'>
                 Open source • Community-driven • Built with ❤️ for the
                 Philippines
               </p>

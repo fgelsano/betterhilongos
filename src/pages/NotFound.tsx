@@ -29,7 +29,7 @@ export default function NotFound() {
               <h2 className='text-kapwa-text-inverse kapwa-heading-lg font-semibold'>
                 Lost in the Digital Bureaucracy?
               </h2>
-              <p className='mx-auto max-w-2xl text-lg leading-relaxed text-kapwa-text-inverse/80'>
+              <p className='mx-auto max-w-2xl text-lg leading-relaxed text-kapwa-text-inverse'>
                 Relax, even the best systems have their maze-like moments. This
                 page seems to have gotten stuck in processing... probably
                 waiting for approval from three (or more) different departments.

@@ -217,7 +217,7 @@ export default function SubjectSearchAutocomplete({
               </div>
               <button
                 onClick={handleCreateNew}
-                className='text-kapwa-text-brand hover:bg-kapwa-bg-surface-brand flex w-full items-center gap-2 px-3 py-2 text-sm transition-colors'
+                className='text-kapwa-text-brand hover:bg-kapwa-bg-surface-brand-active flex w-full items-center gap-2 px-3 py-2 text-sm transition-colors'
               >
                 <Plus className='h-4 w-4' />
                 <span>Create new subject: &quot;{query}&quot;</span>

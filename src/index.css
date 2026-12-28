@@ -13,7 +13,33 @@
     'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/*
+ * Kapwa's lighter text colours are too faint for WCAG AA (4.5:1). Use the next
+ * darker shades that pass on every light background of this portal.
+ * On dark backgrounds use text-kapwa-text-inverse or -inverse-subtle instead.
+ */
+@theme inline {
+  --color-kapwa-text-support: var(--color-kapwa-gray-800);
+  --color-kapwa-text-disabled: var(--color-kapwa-gray-700);
+  --color-kapwa-text-on-disabled: var(--color-kapwa-gray-700);
+  --color-kapwa-text-warning: var(--color-kapwa-orange-800);
+  --color-kapwa-text-accent-orange: var(--color-kapwa-orange-800);
+  --color-kapwa-text-danger: var(--color-kapwa-red-700);
+  --color-kapwa-text-link: var(--color-kapwa-blue-600);
+  --color-kapwa-text-link-hover: var(--color-kapwa-blue-700);
+}
+
+/* Secondary buttons have white text */
+@theme {
+  --color-secondary-500: #cc3e00;
+  --color-secondary-600: #992e00;
+}
+
 @layer base {
+  ::placeholder {
+    color: var(--color-kapwa-gray-700);
+  }
+
   *,
   ::after,
   ::before,
@@ -49,6 +75,10 @@
 .leaflet-popup-close-button {
   color: var(--color-text-kapwa-text-disabled) !important;
   padding: 8px !important;
+}
+
+.leaflet-control-attribution {
+  background: white !important;
 }
 
 /* --- ANIMATIONS --- */

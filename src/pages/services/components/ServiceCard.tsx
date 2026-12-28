@@ -157,7 +157,7 @@ export default function ServiceCard({ service }: ServiceCardProps) {
               ) : (
                 <>
                   <span className='bg-kapwa-bg-disabled h-1.5 w-1.5 shrink-0 rounded-full' />
-                  <span className='text-kapwa-text-inverse-subtle italic'>
+                  <span className='text-kapwa-text-disabled italic'>
                     Unverified
                   </span>
                 </>

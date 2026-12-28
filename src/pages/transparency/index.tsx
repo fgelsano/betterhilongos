@@ -56,14 +56,14 @@ export default function TransparencyIndex() {
       {/* 1. Grassroots Mission Box - Uses Brand Orange to signify "Community" */}
       <div className='mb-10'>
         <div className='bg-kapwa-orange-50 flex flex-col items-center gap-6 rounded-3xl border-0 p-6 shadow-sm md:flex-row'>
-          <div className='text-kapwa-orange-600 bg-kapwa-bg-surface rounded-2xl p-4 shadow-md'>
+          <div className='text-kapwa-text-accent-orange bg-kapwa-bg-surface rounded-2xl p-4 shadow-md'>
             <HeartHandshake className='h-8 w-8' />
           </div>
           <div className='flex-1 space-y-2 text-center md:text-left'>
-            <h3 className='text-[10px] font-bold tracking-widest text-kapwa-orange-600 uppercase'>
+            <h3 className='text-[10px] font-bold tracking-widest text-kapwa-text-accent-orange uppercase'>
               Independent Grassroots Initiative
             </h3>
-            <p className='text-sm leading-relaxed text-kapwa-orange-600'>
+            <p className='text-sm leading-relaxed text-kapwa-text-accent-orange'>
               {config.portal.name} is{' '}
               <strong>not an official government portal</strong>. We are a
               volunteer movement mirroring public records to empower citizens
@@ -87,7 +87,7 @@ export default function TransparencyIndex() {
                     className={`rounded-2xl p-3 shadow-sm transition-all ${
                       section.color === 'blue'
                         ? 'bg-kapwa-bg-surface text-kapwa-text-brand group-hover:bg-kapwa-bg-brand-default group-hover:text-kapwa-text-inverse'
-                        : 'bg-kapwa-orange-50 text-kapwa-orange-600 group-hover:bg-kapwa-orange-100 group-hover:text-kapwa-text-inverse'
+                        : 'bg-kapwa-orange-50 text-kapwa-text-accent-orange group-hover:bg-kapwa-orange-100'
                     }`}
                   >
                     <section.icon className='h-6 w-6' />

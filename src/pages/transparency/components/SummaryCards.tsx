@@ -74,7 +74,7 @@ export default function SummaryCards({
       value: fundBalance,
       trend: calculateTrend(fundBalance, prevYear?.fundCashEnd),
       icon: Vault,
-      iconBg: 'bg-kapwa-orange-50 text-kapwa-orange-600',
+      iconBg: 'bg-kapwa-orange-50 text-kapwa-text-accent-orange',
     },
   ];
 
