@@ -1,0 +1,24 @@
+[
+  {
+    "slug": "sample-mayor",
+    "name": "SAMPLE MAYOR",
+    "role": "Municipal Mayor",
+    "isElected": true,
+    "office": "Office of the Mayor",
+    "address": "Sample Municipal Hall",
+    "phone": "(053) 555-0104",
+    "email": "mayor@example.com",
+    "website": null
+  },
+  {
+    "slug": "sample-vice-mayor",
+    "name": "SAMPLE VICE MAYOR",
+    "role": "Municipal Vice Mayor",
+    "isElected": true,
+    "office": "Office of the Vice Mayor",
+    "address": null,
+    "phone": null,
+    "email": null,
+    "website": null
+  }
+]

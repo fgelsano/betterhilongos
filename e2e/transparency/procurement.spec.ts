@@ -1,185 +1,102 @@
-import { test, expect } from '../test-config';
+import { type Page, expect, open, test } from '../test-config';
+import {
+  breadcrumb,
+  expectExternalLink,
+  expectSkipLink,
+} from '../utils/checks';
 import { assertKapwaTokens } from '../utils/kapwa';
+
+/** Totals of e2e/fixtures/philgeps.json */
+const STATS = [
+  ['Categories', '2'],
+  ['Total Value', '₱1.20 M'],
+  ['Average', '₱100,000.00'],
+  ['Volume', '12'],
+];
+
+const rows = (page: Page) => page.locator('#main-content tbody tr');
 
 test.describe('Procurement Transparency Page', () => {
   test.beforeEach(async ({ page }) => {
-    // Navigate to procurement page before each test
-    await page.goto('/transparency/procurement');
+    await open(page, '/transparency/procurement');
+    await expect(rows(page).first()).toBeVisible();
   });
 
   test('procurement page uses Kapwa semantic tokens', async ({ page }) => {
-    // Check page title is visible
     await expect(
-      page.locator('h1').filter({ hasText: /Procurement/i })
+      page.getByRole('heading', { name: 'Procurement Transparency' })
     ).toBeVisible();
-
-    // Verify Kapwa semantic tokens are used
     await assertKapwaTokens(page);
   });
 
   test('procurement page displays stats cards', async ({ page }) => {
-    // Wait for page to load
-    await page.waitForTimeout(1000);
-
-    // Check that stats cards are displayed
-    const statsCards = page
-      .locator('[class*="stats-card"]')
-      .or(page.locator('[class*="StatsCard"]'));
-
-    // Should have multiple stats cards (total amount, count, etc.)
-    const count = await statsCards.count();
-    expect(count).toBeGreaterThan(0);
-
-    // Check first card is visible
-    const firstCard = statsCards.first();
-    await expect(firstCard).toBeVisible();
+    const stats = page.locator('#main-content article');
+    for (const [label, value] of STATS) {
+      await expect(stats.filter({ hasText: label })).toContainText(value);
+    }
   });
 
   test('procurement search functionality works', async ({ page }) => {
-    // Wait for initial load
-    await page.waitForTimeout(1000);
+    const search = page.getByPlaceholder('Search contracts');
 
-    // Check search input exists
-    const searchInput = page
-      .locator('input[placeholder*="Search"]')
-      .or(page.locator('input[type="search"]'));
-    await expect(searchInput).toBeVisible();
+    await search.fill('chairs');
+    await expect(rows(page)).toHaveCount(1);
+    await expect(rows(page)).toContainText('Supply of sample office chairs');
 
-    // Type a search query
-    await searchInput.fill('construction');
-
-    // Wait for search to apply
-    await page.waitForTimeout(500);
-
-    // Check that some interaction occurred
-    const bodyHTML = await page.locator('body').innerHTML();
-    const hasResults =
-      bodyHTML.includes('construction') ||
-      bodyHTML.includes('No results') ||
-      bodyHTML.includes('0 procurements');
-
-    expect(hasResults).toBeTruthy();
+    await search.fill('xyznonexistent123');
+    await expect(page.getByText('No Records Found')).toBeVisible();
   });
 
-  test('procurement page has external links to PhilGEPS', async ({ page }) => {
-    // Check for external links to PhilGEPS
-    const philgepsLinks = page.locator('a[href*="philgeps.gov.ph"]');
-    const linkCount = await philgepsLinks.count();
+  test('procurement page has external links to BetterGov', async ({ page }) => {
+    await expect(await expectExternalLink(page, /Charts$/)).toHaveAttribute(
+      'href',
+      'https://transparency.bettergov.ph/organizations/MUNICIPALITY%20OF%20HILONGOS%2C%20LEYTE'
+    );
+    await expectExternalLink(page, 'View Dashboard');
+  });
 
-    // Should have at least one PhilGEPS link
-    expect(linkCount).toBeGreaterThan(0);
-
-    // Verify first link has appropriate attributes
-    if (linkCount > 0) {
-      await expect(philgepsLinks.first()).toHaveAttribute('target', '_blank');
-      await expect(philgepsLinks.first()).toHaveAttribute(
-        'rel',
-        'noopener noreferrer'
-      );
+  test('procurement rows display proper information', async ({ page }) => {
+    for (const text of [
+      '9000001',
+      'Construction of sample covered court',
+      'Sample Supplier 1',
+      '₱900,000.00',
+      'Mar 10, 2025',
+      'Awarded',
+    ]) {
+      await expect(rows(page).first()).toContainText(text);
     }
-  });
-
-  test('procurement page displays procurement cards with proper information', async ({
-    page,
-  }) => {
-    // Wait for data to load
-    await page.waitForTimeout(1000);
-
-    // Check for procurement cards
-    const procurementCards = page
-      .locator('[class*="procurement"]')
-      .or(page.locator('[class*="card"]'));
-    const cardCount = await procurementCards.count();
-
-    if (cardCount > 0) {
-      // Check first card has proper elements
-      const firstCard = procurementCards.first();
-      await expect(firstCard).toBeVisible();
-
-      // Should have procurement title
-      const cardText = await firstCard.textContent();
-      expect(cardText?.length).toBeGreaterThan(0);
-    } else {
-      // Should show empty state or no results if no procurements
-      const emptyState = page
-        .locator('[class*="empty"]')
-        .or(page.locator('text=/No results|0 procurements/i'));
-      await expect(emptyState).toBeVisible();
-    }
-  });
-
-  test('procurement page has accessible skip link', async ({ page }) => {
-    // Check for skip link
-    const skipLink = page.locator('a[href="#main-content"]');
-    await expect(skipLink).toBeVisible();
   });
 
   test('procurement page pagination works', async ({ page }) => {
-    // Wait for data to load
-    await page.waitForTimeout(1000);
+    const pagination = page.getByRole('navigation', { name: 'Pagination' });
+    await expect(rows(page)).toHaveCount(10);
 
-    // Check for pagination controls
-    const pagination = page
-      .locator('[class*="pagination"]')
-      .or(page.locator('button').filter({ hasText: /\d+|Next|Previous/i }));
-    const paginationCount = await pagination.count();
+    await pagination.getByRole('button', { name: 'Next page' }).click();
+    await expect(rows(page)).toHaveCount(2);
+    await expect(
+      pagination.getByRole('button', { name: 'Next page' })
+    ).toBeDisabled();
 
-    if (paginationCount > 0) {
-      // Should have pagination controls
-      await expect(pagination.first()).toBeVisible();
-    }
+    await page
+      .getByRole('combobox', { name: 'Rows per page' })
+      .selectOption('20');
+    await expect(rows(page)).toHaveCount(12);
   });
 
-  test('procurement page displays filters', async ({ page }) => {
-    // Check for filter options
-    const filters = page
-      .locator('button')
-      .filter({ hasText: /All|Notice|Award/i });
-    const filterCount = await filters.count();
+  test('procurement page exports the records', async ({ page }) => {
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download CSV' }).click();
+    expect((await download).suggestedFilename()).toMatch(/\.csv$/);
+  });
 
-    // Should have filter options
-    expect(filterCount).toBeGreaterThan(0);
+  test('procurement page has accessible skip link', async ({ page }) => {
+    await expectSkipLink(page);
   });
 
   test('procurement page breadcrumbs are present', async ({ page }) => {
-    // Check for breadcrumbs
-    const breadcrumbs = page
-      .locator('nav[aria-label*="Breadcrumb"]')
-      .or(page.locator('[class*="breadcrumb"]'));
-
-    await expect(breadcrumbs).toBeVisible();
-  });
-
-  test('procurement page stats display aggregate information', async ({
-    page,
-  }) => {
-    // Wait for stats to load
-    await page.waitForTimeout(1000);
-
-    // Check for stats cards
-    const statsCards = page
-      .locator('[class*="stats"]')
-      .or(page.locator('[class*="StatsCard"]'));
-
-    const statsCount = await statsCards.count();
-    expect(statsCount).toBeGreaterThan(0);
-
-    // Check that stats contain numbers
-    if (statsCount > 0) {
-      const firstCardText = await statsCards.first().textContent();
-      expect(firstCardText?.length).toBeGreaterThan(0);
-    }
-  });
-
-  test('procurement transparency page visual snapshot @visual', async ({
-    page,
-  }) => {
-    // Wait for page to fully load
-    await page.waitForLoadState('networkidle');
-
-    // Take full page screenshot
-    await expect(page).toHaveScreenshot('procurement-transparency.png', {
-      maxDiffPixels: 150,
-    });
+    await expect(
+      breadcrumb(page).getByRole('link', { name: 'Transparency' })
+    ).toHaveAttribute('href', '/transparency');
   });
 });

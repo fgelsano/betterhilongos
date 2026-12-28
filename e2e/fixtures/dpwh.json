@@ -1,0 +1,92 @@
+[
+  {
+    "contractId": "SAMPLE-0001",
+    "description": "Construction of sample school building",
+    "category": "Roads",
+    "programName": "Sample Program",
+    "status": "Completed",
+    "infraType": "Road",
+    "sourceOfFunds": "Sample Fund",
+    "budget": 1500000,
+    "amountPaid": 0,
+    "progress": 100,
+    "location": {
+      "region": "Region VIII",
+      "province": "Leyte",
+      "municipality": "Hilongos",
+      "barangay": "Sample East",
+      "infraType": "Road",
+      "coordinates": {
+        "latitude": 10.37,
+        "longitude": 124.75,
+        "verified": false
+      }
+    },
+    "infraYear": 2025,
+    "contractor": "Sample Builder",
+    "isVerifiedByDpwh": false,
+    "isVerifiedByPublic": false,
+    "isLive": false,
+    "reportCount": 0
+  },
+  {
+    "contractId": "SAMPLE-0002",
+    "description": "Concreting of sample farm road",
+    "category": "Roads",
+    "programName": "Sample Program",
+    "status": "On-Going",
+    "infraType": "Road",
+    "sourceOfFunds": "Sample Fund",
+    "budget": 2500000,
+    "amountPaid": 0,
+    "progress": 40,
+    "location": {
+      "region": "Region VIII",
+      "province": "Leyte",
+      "municipality": "Hilongos",
+      "barangay": "Sample West",
+      "infraType": "Road",
+      "coordinates": {
+        "latitude": 10.37,
+        "longitude": 124.75,
+        "verified": false
+      }
+    },
+    "infraYear": 2025,
+    "contractor": "Sample Builder",
+    "isVerifiedByDpwh": false,
+    "isVerifiedByPublic": false,
+    "isLive": false,
+    "reportCount": 0
+  },
+  {
+    "contractId": "SAMPLE-0003",
+    "description": "Rehabilitation of sample drainage canal",
+    "category": "Roads",
+    "programName": "Sample Program",
+    "status": "Not Yet Started",
+    "infraType": "Road",
+    "sourceOfFunds": "Sample Fund",
+    "budget": 500000,
+    "amountPaid": 0,
+    "progress": 0,
+    "location": {
+      "region": "Region VIII",
+      "province": "Leyte",
+      "municipality": "Hilongos",
+      "barangay": "Sample Hillside",
+      "infraType": "Road",
+      "coordinates": {
+        "latitude": 10.37,
+        "longitude": 124.75,
+        "verified": false
+      }
+    },
+    "infraYear": 2025,
+    "contractor": "Sample Builder",
+    "isVerifiedByDpwh": false,
+    "isVerifiedByPublic": false,
+    "isLive": false,
+    "reportCount": 0
+  }
+]

@@ -4,7 +4,7 @@ import path from 'path';
 import { defineConfig } from 'vite';
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   build: {
     outDir: 'dist',
     rollupOptions: {
@@ -46,6 +46,16 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: [
+      // End-to-end tests build with `--mode e2e`, which swaps the directory
+      // for sample entries, so they don't depend on the real officials
+      ...(mode === 'e2e'
+        ? [
+            {
+              find: '@/data/directory',
+              replacement: path.resolve(__dirname, 'e2e/fixtures/directory'),
+            },
+          ]
+        : []),
       {
         find: '@',
         replacement: path.resolve(__dirname, 'src'),
@@ -97,4 +107,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

@@ -1,130 +1,99 @@
-import { test, expect } from '../test-config';
+import { type Page, expect, open, test } from '../test-config';
+import {
+  breadcrumb,
+  expectExternalLink,
+  expectSkipLink,
+} from '../utils/checks';
 import { assertKapwaTokens } from '../utils/kapwa';
+
+const rows = (page: Page) => page.locator('#main-content tbody tr');
 
 test.describe('Infrastructure Transparency Page', () => {
   test.beforeEach(async ({ page }) => {
-    // Navigate to infrastructure page before each test
-    await page.goto('/transparency/infrastructure');
+    await open(page, '/transparency/infrastructure');
+    await expect(rows(page)).toHaveCount(3);
   });
 
   test('infrastructure page uses Kapwa semantic tokens', async ({ page }) => {
-    // Check page title is visible
     await expect(
-      page.locator('h1').filter({ hasText: /Infrastructure/i })
+      page.getByRole('heading', { name: 'Infrastructure Projects' })
     ).toBeVisible();
-
-    // Verify Kapwa semantic tokens are used
     await assertKapwaTokens(page);
   });
 
   test('infrastructure page displays stats cards', async ({ page }) => {
-    // Check that stats cards are displayed
-    const statsCards = page
-      .locator('[class*="stats-card"]')
-      .or(page.locator('[class*="StatsCard"]'));
-
-    // Should have multiple stats cards
-    const count = await statsCards.count();
-    expect(count).toBeGreaterThan(0);
-
-    // Check first card is visible
-    const firstCard = statsCards.first();
-    await expect(firstCard).toBeVisible();
+    const stats = page.locator('#main-content article');
+    for (const [label, value] of [
+      ['Total Allocation', '4,500,000'],
+      ['Avg Progress', '46.7%'],
+      ['Project Count', '3'],
+    ]) {
+      await expect(stats.filter({ hasText: label })).toContainText(value);
+    }
   });
 
   test('infrastructure search functionality works', async ({ page }) => {
-    // Check search input exists
-    const searchInput = page
-      .locator('input[placeholder*="Search"]')
-      .or(page.locator('input[type="search"]'));
-    await expect(searchInput).toBeVisible();
+    const search = page.getByPlaceholder('Search projects');
 
-    // Type a search query
-    await searchInput.fill('school');
+    await search.fill('school');
+    await expect(rows(page)).toHaveCount(1);
+    await expect(rows(page)).toContainText('sample school building');
 
-    // Wait for search to apply
-    await page.waitForTimeout(500);
+    await search.fill('xyznonexistent123');
+    await expect(page.getByText('No Records Found')).toBeVisible();
+  });
 
-    // Check that some interaction occurred (results updated or empty state shown)
-    const bodyHTML = await page.locator('body').innerHTML();
-    // The page should either show results or an empty state
-    const hasResults =
-      bodyHTML.includes('school') ||
-      bodyHTML.includes('No results') ||
-      bodyHTML.includes('0 projects');
+  test('infrastructure page filters by status', async ({ page }) => {
+    await page.getByRole('button', { name: 'Select status' }).click();
+    await page.getByRole('option', { name: 'Completed' }).click();
+    await expect(rows(page)).toHaveCount(1);
+    await expect(rows(page)).toContainText('SAMPLE-0001');
 
-    expect(hasResults).toBeTruthy();
+    await page.getByRole('button', { name: 'Clear selection' }).click();
+    await expect(rows(page)).toHaveCount(3);
   });
 
   test('infrastructure page has external links to DPWH and BISTO', async ({
     page,
   }) => {
-    // Check for external links to DPWH dashboard
-    const dpwhLink = page.locator('a[href*="transparency.bettergov.ph/dpwh"]');
-    await expect(dpwhLink).toBeVisible();
-
-    // Check for external links to BISTO
-    const bistoLink = page.locator('a[href*="bisto.ph"]');
-    await expect(bistoLink).toBeVisible();
-
-    // Verify external links have appropriate attributes
-    await expect(dpwhLink).toHaveAttribute('target', '_blank');
-    await expect(dpwhLink).toHaveAttribute('rel', 'noopener noreferrer');
-  });
-
-  test('infrastructure page displays filter options', async ({ page }) => {
-    // Check for status filters
-    const filterButtons = page
-      .locator('button')
-      .filter({ hasText: /Status|All|Active|Completed/i });
-    const filterCount = await filterButtons.count();
-
-    // Should have filter options
-    expect(filterCount).toBeGreaterThan(0);
+    await expect(
+      await expectExternalLink(page, 'Open Transparency Dashboard')
+    ).toHaveAttribute('href', /transparency\.bettergov\.ph\/dpwh/);
+    await expect(
+      await expectExternalLink(page, 'Visit Bisto.ph')
+    ).toHaveAttribute('href', /bisto\.ph\/projects/);
   });
 
   test('infrastructure page has accessible skip link', async ({ page }) => {
-    // Check for skip link
-    const skipLink = page.locator('a[href="#main-content"]');
-    await expect(skipLink).toBeVisible();
+    await expectSkipLink(page);
   });
 
-  test('infrastructure project cards have proper structure', async ({
+  test('infrastructure project rows have proper structure', async ({
     page,
   }) => {
-    // Wait for projects to load
-    await page.waitForTimeout(1000);
-
-    // Check for project cards or empty state
-    const projectCards = page
-      .locator('a[href*="/infrastructure/"]')
-      .or(page.locator('[class*="project"]'));
-    const cardCount = await projectCards.count();
-
-    if (cardCount > 0) {
-      // Check first card has proper elements
-      const firstCard = projectCards.first();
-      await expect(firstCard).toBeVisible();
-
-      // Should have project title or name
-      const cardText = await firstCard.textContent();
-      expect(cardText?.length).toBeGreaterThan(0);
-    } else {
-      // Should show empty state if no projects
-      const emptyState = page
-        .locator('[class*="empty"]')
-        .or(page.locator('text=/No results|0 projects/i'));
-      await expect(emptyState).toBeVisible();
+    for (const text of [
+      'SAMPLE-0002',
+      'Concreting of sample farm road',
+      'Sample West',
+      '₱2.50 M',
+      'On-Going',
+    ]) {
+      await expect(rows(page).nth(1)).toContainText(text);
     }
   });
 
   test('infrastructure page breadcrumbs are present', async ({ page }) => {
-    // Check for breadcrumbs
-    const breadcrumbs = page
-      .locator('nav[aria-label*="Breadcrumb"]')
-      .or(page.locator('[class*="breadcrumb"]'));
+    await expect(
+      breadcrumb(page).getByRole('link', { name: 'Transparency' })
+    ).toHaveAttribute('href', '/transparency');
+  });
 
-    await expect(breadcrumbs).toBeVisible();
+  test('infrastructure row opens the project page', async ({ page }) => {
+    await rows(page).first().click();
+    await expect(page).toHaveURL(/\/infrastructure\/SAMPLE-0001$/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: /sample school building/ })
+    ).toBeVisible();
   });
 });
 
@@ -132,41 +101,27 @@ test.describe('Infrastructure Detail Page', () => {
   test('infrastructure detail page displays project information', async ({
     page,
   }) => {
-    // Navigate to infrastructure index first
-    await page.goto('/transparency/infrastructure');
+    await open(page, '/transparency/infrastructure/SAMPLE-0001');
 
-    // Wait for projects to load
-    await page.waitForTimeout(1000);
-
-    // Try to find a project link and navigate to detail page
-    const projectLinks = page.locator('a[href*="/infrastructure/"]');
-    const linkCount = await projectLinks.count();
-
-    if (linkCount > 0) {
-      // Click first project link
-      await projectLinks.first().click();
-
-      // Check we're on a detail page
-      await expect(page).toHaveURL(/\/infrastructure\/.+/);
-
-      // Verify Kapwa semantic tokens
-      await assertKapwaTokens(page);
-
-      // Check for project details (title, description, etc.)
-      const heading = page.locator('h1, h2').first();
-      await expect(heading).toBeVisible();
+    const content = page.locator('#layout-content');
+    for (const text of [
+      'Construction of sample school building',
+      'Completed',
+      '₱1.50 M',
+      '100.0%',
+      'Sample Builder',
+    ]) {
+      await expect(content).toContainText(text);
     }
+    await assertKapwaTokens(page);
   });
 
-  test('infrastructure transparency page visual snapshot @visual', async ({
+  test('infrastructure detail page handles an unknown project', async ({
     page,
   }) => {
-    // Wait for page to fully load
-    await page.waitForLoadState('networkidle');
-
-    // Take full page screenshot
-    await expect(page).toHaveScreenshot('infrastructure-transparency.png', {
-      maxDiffPixels: 150,
-    });
+    await open(page, '/transparency/infrastructure/NO-SUCH-PROJECT');
+    await expect(page.getByText('Project Unavailable')).toBeVisible();
+    await page.getByRole('link', { name: 'Return to List' }).click();
+    await expect(page).toHaveURL(/\/transparency\/infrastructure$/);
   });
 });

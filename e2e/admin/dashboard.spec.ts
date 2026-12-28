@@ -1,50 +1,54 @@
-import { test, expect } from '../test-config';
+import { expect, open, test } from '../test-config';
 import { assertKapwaTokens } from '../utils/kapwa';
 
 test.describe('Admin Dashboard', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/admin');
+    await open(page, '/admin');
+    await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible();
   });
 
   test('admin dashboard uses Kapwa semantic tokens', async ({ page }) => {
     await assertKapwaTokens(page);
   });
 
-  test('admin dashboard displays stat cards', async ({ page }) => {
-    await page.waitForLoadState('networkidle');
+  for (const { title, value, path } of [
+    { title: 'Failed Parses', value: '5', path: '/admin/errors' },
+    { title: 'Review Queue', value: '3', path: '/admin/review-queue' },
+    { title: 'Reconcile', value: '6', path: '/admin/reconcile' },
+    { title: 'Documents', value: '12', path: '/admin/documents' },
+  ]) {
+    test(`${title} card shows its count and opens ${path}`, async ({
+      page,
+    }) => {
+      const card = page.locator(`#main-content a[href="${path}"]`).filter({
+        has: page.getByRole('heading', { name: title, exact: true }),
+      });
+      await expect(card).toContainText(value);
 
-    const statCards = page
-      .locator('[class*="card"]')
-      .or(page.locator('[data-testid*="stat"]'));
+      await card.click();
+      await expect(page).toHaveURL(url => url.pathname === path);
+    });
+  }
 
-    const count = await statCards.count();
-    expect(count).toBeGreaterThan(0);
-
-    const firstCard = statCards.first();
-    await expect(firstCard).toBeVisible();
+  test('quick actions are links with a name', async ({ page }) => {
+    await expect(
+      page.getByRole('link', { name: 'View Error Log' })
+    ).toHaveAttribute('href', '/admin/errors');
+    await expect(
+      page.getByRole('link', { name: 'Process Queue' })
+    ).toHaveAttribute('href', '/admin/review-queue');
   });
+});
 
-  test('admin dashboard has navigation links', async ({ page }) => {
-    const documentsLink = page.locator('a[href*="/admin/documents"]');
-    const reviewQueueLink = page.locator('a[href*="/admin/review-queue"]');
-    const errorsLink = page.locator('a[href*="/admin/errors"]');
-    const reconcileLink = page.locator('a[href*="/admin/reconcile"]');
-
-    const linkCount =
-      (await documentsLink.count()) +
-      (await reviewQueueLink.count()) +
-      (await errorsLink.count()) +
-      (await reconcileLink.count());
-
-    expect(linkCount).toBeGreaterThan(0);
-  });
-
-  test('admin dashboard is accessible', async ({ page }) => {
-    const h1 = page.locator('h1');
-    await expect(h1).toBeVisible();
-
-    const buttons = page.locator('button, a[href]');
-    const buttonCount = await buttons.count();
-    expect(buttonCount).toBeGreaterThan(0);
-  });
+test('admin pages ask visitors to sign in', async ({ page }) => {
+  await page.route('**/api/admin/auth/session', route =>
+    route.fulfill({ json: { authenticated: false } })
+  );
+  await page.goto('/admin');
+  await expect(
+    page
+      .getByRole('button', { name: /github/i })
+      .or(page.getByRole('link', { name: /sign in|log in/i }))
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Overview' })).toBeHidden();
 });

@@ -1,80 +1,42 @@
-import { test, expect } from '../test-config';
+import { expect, open, test } from '../test-config';
+import { breadcrumb } from '../utils/checks';
 import { assertKapwaTokens } from '../utils/kapwa';
 
 test.describe('Admin Error Log', () => {
   test.beforeEach(async ({ page }) => {
-    // Navigate to error log page
-    await page.goto('/admin/errors');
+    await open(page, '/admin/errors');
+    await expect(
+      page.getByRole('heading', { name: 'Parse Errors' })
+    ).toBeVisible();
   });
 
   test('error log page uses Kapwa semantic tokens', async ({ page }) => {
-    // Check page title is visible
-    await expect(
-      page.locator('h1').filter({ hasText: /Error Log/i })
-    ).toBeVisible();
-
-    // Verify Kapwa semantic tokens are used
     await assertKapwaTokens(page);
   });
 
   test('error log displays error cards', async ({ page }) => {
-    // Wait for page to load
-    await page.waitForLoadState('networkidle');
-
-    // Check that error cards or empty state is displayed
-    const errorCards = page.locator('[class*="card"]');
-    const emptyState = page.locator('[class*="empty"]');
-
-    const cardCount = await errorCards.count();
-    const emptyStateExists = (await emptyState.count()) > 0;
-
-    // Should either have error cards or empty state
-    expect(cardCount > 0 || emptyStateExists).toBeTruthy();
+    const card = page.getByRole('article').filter({ hasText: '2025-02' });
+    await expect(card).toContainText('SampleError');
+    await expect(card).toContainText('Sample parse failure');
+    await expect(card.getByRole('button', { name: 'Retry' })).toBeEnabled();
   });
 
-  test('error log has filter controls', async ({ page }) => {
-    // Check for stage filter dropdown
-    const filterSelect = page
-      .locator('select')
-      .or(page.locator('[role="combobox"]'));
-
-    const filterCount = await filterSelect.count();
-
-    // Filter controls should be present (at least for stage filtering)
-    expect(filterCount).toBeGreaterThan(0);
+  test('error log can be filtered by stage', async ({ page }) => {
+    const stage = page.getByRole('combobox', { name: 'Stage' });
+    const request = page.waitForRequest(/\/api\/admin\/errors\?.*parse/);
+    await stage.selectOption('parse');
+    await request;
+    await expect(stage).toHaveValue('parse');
   });
 
-  test('error log is accessible', async ({ page }) => {
-    // Check page has proper heading structure
-    const h1 = page.locator('h1');
-    await expect(h1).toBeVisible();
-
-    // Check that interactive elements are focusable
-    const buttons = page.locator('button, a[href]');
-    const buttonCount = await buttons.count();
-    expect(buttonCount).toBeGreaterThan(0);
-  });
-
-  test('error log has refresh button', async ({ page }) => {
-    // Check for refresh button
-    const refreshButton = page
-      .locator('button')
-      .filter({
-        hasText: /refresh/i,
-      })
-      .or(page.locator('button[aria-label*="refresh"]'));
-
-    const refreshExists = (await refreshButton.count()) > 0;
-    expect(refreshExists).toBeTruthy();
+  test('error log refresh button loads the log again', async ({ page }) => {
+    const request = page.waitForRequest(/\/api\/admin\/errors/);
+    await page.getByRole('button', { name: 'Refresh' }).click();
+    await request;
   });
 
   test('error log has navigation back to dashboard', async ({ page }) => {
-    // Check for link back to admin dashboard
-    const dashboardLink = page
-      .locator('a[href*="/admin"]')
-      .or(page.locator('a[href*="/admin"]'));
-
-    const linkCount = await dashboardLink.count();
-    expect(linkCount).toBeGreaterThan(0);
+    await breadcrumb(page).getByRole('link', { name: 'Admin' }).click();
+    await expect(page).toHaveURL(/\/admin$/);
   });
 });

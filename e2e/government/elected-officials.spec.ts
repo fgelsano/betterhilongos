@@ -1,9 +1,13 @@
-import { test, expect } from '../test-config';
+import { type Page, expect, open, test } from '../test-config';
+import { breadcrumb } from '../utils/checks';
 import { assertKapwaTokens } from '../utils/kapwa';
 
-test.describe('Elected Officials Pages', () => {
+const card = (page: Page, text: string) =>
+  page.locator('#main-content article').filter({ hasText: text });
+
+test.describe('Elected Officials Page', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/government/elected-officials');
+    await open(page, '/government/elected-officials');
   });
 
   test('elected officials index page uses Kapwa semantic tokens', async ({
@@ -15,155 +19,64 @@ test.describe('Elected Officials Pages', () => {
   test('elected officials index displays executive branch', async ({
     page,
   }) => {
-    // Mayor and Vice Mayor are now h3 inside DetailSection on the index page
-    const mayorSection = page
-      .locator('h3, h2')
-      .filter({ hasText: /Mayor/i })
-      .first();
-    await expect(mayorSection).toBeVisible();
+    await expect(card(page, 'Office of the Mayor')).toContainText(
+      'Hon. Sample Mayor'
+    );
+    await expect(card(page, 'Office of the Vice Mayor')).toContainText(
+      'Hon. Sample Vice Mayor'
+    );
   });
 
   test('elected officials index displays legislative branch', async ({
     page,
   }) => {
-    // Sangguniang Bayan section is now rendered directly on the index page
-    const sangguniangSection = page
-      .locator('h2, h3, [class*="text-kapwa"]')
-      .filter({ hasText: /Sangguniang Bayan/i })
-      .first();
-    await expect(sangguniangSection).toBeVisible();
+    await expect(card(page, 'Sample Councilor One')).toContainText(
+      'Committee on Finance'
+    );
+    await expect(card(page, 'Sample Councilor Two')).toContainText(
+      'Committee on Health'
+    );
   });
 
   test('elected officials index has contact information', async ({ page }) => {
-    const phoneLinks = page.locator('a[href^="tel:"]');
-    const hasPhone = (await phoneLinks.count()) > 0;
-
-    if (hasPhone) {
-      await expect(phoneLinks.first()).toBeVisible();
-      await expect(phoneLinks.first()).toHaveAttribute('href', /tel:/);
-    }
-
-    const emailLinks = page.locator('a[href^="mailto:"]');
-    const hasEmail = (await emailLinks.count()) > 0;
-
-    if (hasEmail) {
-      await expect(emailLinks.first()).toBeVisible();
-      await expect(emailLinks.first()).toHaveAttribute('href', /mailto:/);
-    }
-  });
-
-  test('mayor card links to OpenLGU profile if available', async ({ page }) => {
-    // Mayor cards with personId link to /openlgu/person/:id
-    const mayorProfileLink = page
-      .locator('a[href*="/openlgu/person/"]')
-      .first();
-    const hasProfileLink = (await mayorProfileLink.count()) > 0;
-
-    if (hasProfileLink) {
-      await expect(mayorProfileLink).toBeVisible();
-      await expect(mayorProfileLink).toHaveAttribute(
-        'href',
-        /\/openlgu\/person\//
-      );
-    }
+    const mayor = card(page, 'Office of the Mayor');
+    await expect(mayor).toContainText('(053) 555-0104');
+    await expect(
+      mayor.getByRole('link', { name: /mayor@example\.com/ })
+    ).toHaveAttribute('href', 'mailto:mayor@example.com');
   });
 
   test('committees link navigates to committees page', async ({ page }) => {
-    // The index now links to /government/elected-officials/committees
-    const committeesLink = page.locator(
-      'a[href*="/government/elected-officials/committees"]'
-    );
-    await expect(committeesLink).toBeVisible();
+    await page.getByRole('link', { name: 'View Committees' }).click();
+    await expect(page).toHaveURL(/\/elected-officials\/committees$/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Standing Committees' })
+    ).toBeVisible();
+  });
 
-    await committeesLink.click();
-    await page.waitForURL(/\/government\/elected-officials\/committees/);
+  test('elected officials index page has breadcrumbs', async ({ page }) => {
+    await expect(
+      breadcrumb(page).getByRole('link', { name: 'Government' })
+    ).toHaveAttribute('href', '/government');
+  });
+});
 
-    const heading = page.locator('h1').first();
-    await expect(heading).toBeVisible();
+test.describe('Committees Page', () => {
+  test.beforeEach(async ({ page }) => {
+    await open(page, '/government/elected-officials/committees');
   });
 
   test('committees page uses semantic tokens', async ({ page }) => {
-    await page.goto('/government/elected-officials/committees');
-
     await assertKapwaTokens(page);
   });
 
   test('committees page has search functionality', async ({ page }) => {
-    await page.goto('/government/elected-officials/committees');
+    await expect(card(page, 'Standing Committee')).toHaveCount(2);
 
-    const searchInput = page
-      .locator('input[placeholder*="Search"]')
-      .or(page.locator('input[type="search"]'));
-    await expect(searchInput).toBeVisible();
-
-    await searchInput.fill('finance');
-    await page.waitForTimeout(300);
-
-    // Results should filter
-    const results = page.locator('[class*="card"], article');
-    const count = await results.count();
-    expect(count).toBeGreaterThan(0);
-  });
-
-  test('elected officials page uses proper semantic HTML', async ({ page }) => {
-    const h1 = page.locator('h1');
-    await expect(h1.first()).toBeVisible();
-
-    const sections = page
-      .locator('section')
-      .or(page.locator('[role="region"]'));
-    const hasSections = (await sections.count()) > 0;
-
-    if (hasSections) {
-      expect(await sections.count()).toBeGreaterThan(0);
-    }
-
-    const links = page.locator('a[href]');
-    await expect(links.first()).toBeVisible();
-  });
-
-  test('elected officials cards have proper hover states', async ({ page }) => {
-    const cards = page.locator('.group').or(page.locator('[class*="hover"]'));
-    const hasCards = (await cards.count()) > 0;
-
-    if (hasCards) {
-      await expect(cards.first()).toBeVisible();
-    }
-  });
-
-  test('elected officials index page has breadcrumbs', async ({ page }) => {
-    const breadcrumb = page.locator('nav[aria-label="Breadcrumb"]');
-    await expect(breadcrumb).toBeVisible();
-
-    await expect(
-      breadcrumb.locator('a').filter({ hasText: /Government/i })
-    ).toBeVisible();
-  });
-
-  test('elected officials index page visual snapshot @visual', async ({
-    page,
-  }) => {
-    await page.waitForLoadState('networkidle');
-    await expect(page).toHaveScreenshot('elected-officials-index.png', {
-      maxDiffPixels: 150,
-    });
-  });
-
-  test('elected officials index page hero section visual snapshot @visual', async ({
-    page,
-  }) => {
-    await page.waitForLoadState('networkidle');
-    const heroSection = page.locator('main').first();
-    await expect(heroSection).toHaveScreenshot('elected-officials-hero.png', {
-      maxDiffPixels: 100,
-    });
-  });
-
-  test('committees page visual snapshot @visual', async ({ page }) => {
-    await page.goto('/government/elected-officials/committees');
-    await page.waitForLoadState('networkidle');
-    await expect(page).toHaveScreenshot('elected-officials-committees.png', {
-      maxDiffPixels: 150,
-    });
+    await page.getByPlaceholder('Search committees').fill('finance');
+    await expect(card(page, 'Standing Committee')).toHaveCount(1);
+    await expect(card(page, 'Committee on Finance')).toContainText(
+      'Sample Councilor One'
+    );
   });
 });
