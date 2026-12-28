@@ -45,7 +45,7 @@ export default function AuditLog() {
   const [filters, setFilters] = useState<FilterState>({});
   const [autoRefresh, setAutoRefresh] = useState(false);
 
-  const limit = 50;
+  const [limit, setLimit] = useState(50);
 
   const fetchLogs = useCallback(async () => {
     setLoading(true);
@@ -152,9 +152,9 @@ export default function AuditLog() {
     <div className='space-y-6'>
       <div className='flex items-center justify-between'>
         <div>
-          <h1 className='text-kapwa-text-strong kapwa-heading-xl font-extrabold'>
+          <h2 className='text-kapwa-text-strong text-2xl font-bold'>
             Audit Logs
-          </h1>
+          </h2>
           <p className='kapwa-body-md text-kapwa-text-weak'>
             Track all administrative actions in the system
           </p>
@@ -201,8 +201,14 @@ export default function AuditLog() {
         <CardContent>
           <div className='grid grid-cols-1 md:grid-cols-5 gap-4'>
             <div>
-              <label className='block kapwa-body-sm-strong mb-1'>Action</label>
+              <label
+                htmlFor='audit-action'
+                className='block kapwa-body-sm-strong mb-1'
+              >
+                Action
+              </label>
               <input
+                id='audit-action'
                 type='text'
                 className='kapwa-input w-full'
                 placeholder='e.g. create_document'
@@ -213,8 +219,14 @@ export default function AuditLog() {
               />
             </div>
             <div>
-              <label className='block kapwa-body-sm-strong mb-1'>User</label>
+              <label
+                htmlFor='audit-user'
+                className='block kapwa-body-sm-strong mb-1'
+              >
+                User
+              </label>
               <input
+                id='audit-user'
                 type='text'
                 className='kapwa-input w-full'
                 placeholder='username'
@@ -225,10 +237,14 @@ export default function AuditLog() {
               />
             </div>
             <div>
-              <label className='block kapwa-body-sm-strong mb-1'>
+              <label
+                htmlFor='audit-target-type'
+                className='block kapwa-body-sm-strong mb-1'
+              >
                 Target Type
               </label>
               <input
+                id='audit-target-type'
                 type='text'
                 className='kapwa-input w-full'
                 placeholder='e.g. document'
@@ -239,10 +255,14 @@ export default function AuditLog() {
               />
             </div>
             <div>
-              <label className='block kapwa-body-sm-strong mb-1'>
+              <label
+                htmlFor='audit-start-date'
+                className='block kapwa-body-sm-strong mb-1'
+              >
                 Start Date
               </label>
               <input
+                id='audit-start-date'
                 type='date'
                 className='kapwa-input w-full'
                 value={filters.start_date || ''}
@@ -252,10 +272,14 @@ export default function AuditLog() {
               />
             </div>
             <div>
-              <label className='block kapwa-body-sm-strong mb-1'>
+              <label
+                htmlFor='audit-end-date'
+                className='block kapwa-body-sm-strong mb-1'
+              >
                 End Date
               </label>
               <input
+                id='audit-end-date'
                 type='date'
                 className='kapwa-input w-full'
                 value={filters.end_date || ''}
@@ -282,9 +306,9 @@ export default function AuditLog() {
         </Card>
       ) : logs.length === 0 ? (
         <EmptyState
-          icon={<FileText className='h-12 w-12' />}
+          icon={FileText}
           title='No audit logs found'
-          description={
+          message={
             Object.keys(filters).length > 0
               ? 'Try adjusting your filters to see more results'
               : 'Audit logs will appear here when administrative actions are performed'
@@ -348,16 +372,19 @@ export default function AuditLog() {
             </div>
 
             {/* Pagination */}
-            <div className='mt-4 flex items-center justify-between'>
-              <div className='kapwa-body-sm text-kapwa-text-weak'>
-                Showing {logs.length} of {total} logs
-              </div>
+            <div className='mt-4'>
               <PaginationControls
                 currentPage={currentPage}
                 totalPages={totalPages}
+                resultsPerPage={limit}
+                totalItems={total}
                 onPageChange={page => {
                   setCurrentPage(page);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                onResultsPerPageChange={pageSize => {
+                  setLimit(pageSize);
+                  setCurrentPage(1);
                 }}
               />
             </div>

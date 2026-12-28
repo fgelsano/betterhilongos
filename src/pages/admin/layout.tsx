@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+
 import { Outlet, useLocation } from 'react-router-dom';
 
 import { Shield } from 'lucide-react';
@@ -31,6 +33,7 @@ const ADMIN_ROUTES: Record<string, string> = {
   '/admin': 'Admin',
   '/admin/documents': 'Documents',
   '/admin/errors': 'Error Log',
+  '/admin/audit-logs': 'Audit Logs',
   '/admin/review-queue': 'Review Queue',
   '/admin/reconcile': 'Reconcile',
   '/admin/openlgu/workbench': 'OpenLGU Workbench',
@@ -93,7 +96,7 @@ function AdminContent() {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             {breadcrumbs.map((crumb, index) => (
-              <div key={crumb.path} className='flex items-center gap-2'>
+              <Fragment key={crumb.path}>
                 <BreadcrumbItem>
                   {index === breadcrumbs.length - 1 ? (
                     <BreadcrumbPage>{crumb.title}</BreadcrumbPage>
@@ -104,7 +107,7 @@ function AdminContent() {
                   )}
                 </BreadcrumbItem>
                 {index < breadcrumbs.length - 1 && <BreadcrumbSeparator />}
-              </div>
+              </Fragment>
             ))}
           </BreadcrumbList>
         </Breadcrumb>

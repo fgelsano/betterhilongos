@@ -175,9 +175,13 @@ async function main() {
     location: {
       coordinates: { lat: 0, lng: 0 },
       weather: { enabled: false },
+      phoneAreaCode: '',
     },
     transparency: {
-      procurement: { organizationName: orgName },
+      procurement: {
+        organizationName: orgName,
+        externalDashboard: 'https://transparency.bettergov.ph/organizations/',
+      },
       infrastructure: {
         searchString: infraSearch,
         exactMatchTargets: [lguName.toLowerCase()],

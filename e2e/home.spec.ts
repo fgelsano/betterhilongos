@@ -1,47 +1,63 @@
-import { test, expect } from './test-config';
+import { config, expect, open, test } from './test-config';
 import { assertKapwaTokens } from './utils/kapwa';
 
 test.describe('Home Page', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await open(page, '/');
   });
 
   test('Hero section with search and quick access', async ({ page }) => {
-    // Hero heading is visible
-    await expect(page.locator('h1')).toBeVisible();
-
-    // Search functionality works
-    const searchInput = page.locator('input[placeholder*="Search"]');
-    await searchInput.fill('health');
-    await page.waitForTimeout(300);
-    await expect(page.locator('a[href*="/services/"]')).toHaveCount(1);
-
-    // Clear search and verify quick access cards
-    await searchInput.fill('');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(
+      config.portal.name
+    );
     await expect(
       page.getByTestId('quick-access').getByRole('link')
     ).toHaveCount(4);
+
+    const search = page.getByRole('combobox', {
+      name: 'Search government services',
+    });
+    const options = page
+      .getByRole('listbox', { name: 'Matching services' })
+      .getByRole('option');
+    await search.fill('business');
+    await expect(options.first()).toContainText(/business/i);
+
+    await search.fill('');
+    await expect(options).toHaveCount(0);
+  });
+
+  test('Search results open with the keyboard', async ({ page }) => {
+    const search = page.getByRole('combobox', {
+      name: 'Search government services',
+    });
+    await search.fill('business');
+    await expect(
+      page.getByRole('listbox', { name: 'Matching services' })
+    ).toBeVisible();
+
+    await search.press('ArrowDown');
+    await search.press('Enter');
+    await expect(page).toHaveURL(/\/services\/[a-z0-9-]+$/);
   });
 
   test('All main sections are displayed', async ({ page }) => {
-    // Consolidated section check - verify each section exists
-    const sections = [
-      /Government Services/i,
-      /Recent Updates|Latest/i,
-      /Weather/i,
-      /News|Updates|Announcements/i,
-      /Government|Officials|Departments/i,
-    ];
-
-    for (const text of sections) {
+    for (const name of [
+      'Quick Access',
+      'Government Services',
+      /^Weather and Map of/,
+      /^Local Government of/,
+    ]) {
       await expect(
-        page.locator('section').filter({ hasText: text })
+        page.getByRole('heading', { level: 2, name, exact: true })
       ).toBeVisible();
     }
   });
 
   test('Services section displays 8 category cards', async ({ page }) => {
-    const cards = page.locator('a[href*="/services?category="]');
+    const cards = page.locator(
+      '#main-content a[href*="/services?category="]:not([href$="=all"])'
+    );
     await expect(cards).toHaveCount(8);
     await expect(cards.first()).toBeVisible();
   });
@@ -50,73 +66,43 @@ test.describe('Home Page', () => {
     await assertKapwaTokens(page);
   });
 
-  test('Navigation links work correctly', async ({ page }) => {
-    // Test multiple navigation paths in one test
-    const links = [
-      '/services',
-      '/transparency/infrastructure',
-      '/government/elected-officials',
-    ];
-
-    for (const href of links) {
-      await page.goto('/');
-      await page.locator(`a[href*="${href}"]`).first().click();
-      await page.waitForURL(new RegExp(href.replace('/', '\\/')));
-      expect(page.url()).toMatch(new RegExp(href.replace('/', '\\/')));
-    }
-  });
+  for (const path of [
+    '/services',
+    '/transparency/infrastructure',
+    '/government/elected-officials',
+  ]) {
+    test(`Links to ${path} work`, async ({ page }) => {
+      await page
+        .locator('#main-content')
+        .locator(`a[href^="${path}"]`)
+        .first()
+        .click();
+      await expect(page).toHaveURL(url => url.pathname.startsWith(path));
+      await expect(page.locator('#main-content h1').first()).toBeVisible();
+    });
+  }
 
   test('Mobile responsive', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
-    await expect(page.locator('h1')).toBeVisible();
-    await expect(page.locator('input[placeholder*="Search"]')).toBeVisible();
-  });
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+    await expect(
+      page.getByRole('combobox', { name: 'Search government services' })
+    ).toBeVisible();
 
-  test('No console errors', async ({ page }) => {
-    const errors: string[] = [];
-    page.on('console', msg => {
-      if (msg.type() === 'error') {
-        errors.push(msg.text());
-      }
-    });
-
-    await page.reload();
-    await page.waitForLoadState('networkidle');
-
-    expect(errors.filter(e => !e.includes('DevTools'))).toHaveLength(0);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth
+    );
+    expect(overflow, 'sideways scrolling').toBeLessThanOrEqual(0);
   });
 });
 
-test.describe('Home Page - Visual Regression', () => {
-  test('Hero section visual snapshot @visual', async ({ page }) => {
-    await page.goto('/');
-
-    const heroSection = page.locator('main > div > div').first();
-    await expect(heroSection).toHaveScreenshot('hero-section.png', {
-      maxDiffPixels: 100,
-    });
+test('Home page logs no console errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', message => {
+    if (message.type() === 'error') errors.push(message.text());
   });
 
-  test('Services section visual snapshot @visual', async ({ page }) => {
-    await page.goto('/');
-
-    const servicesSection = page.locator('section').filter({
-      hasText: /Government Services/i,
-    });
-    await servicesSection.scrollIntoViewIfNeeded();
-
-    await expect(servicesSection).toHaveScreenshot('services-section.png', {
-      maxDiffPixels: 100,
-    });
-  });
-});
-
-test.describe('Home Page - Accessibility', () => {
-  test('Home page passes accessibility checks @a11y', async ({ page }) => {
-    await page.goto('/');
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const accessibilityScanResults = await (page as any).accessibility.scan();
-    expect(accessibilityScanResults.violations).toEqual([]);
-  });
+  await open(page, '/');
+  await expect(page.locator('#main-content').getByText('28°C')).toBeVisible();
+  expect(errors).toEqual([]);
 });

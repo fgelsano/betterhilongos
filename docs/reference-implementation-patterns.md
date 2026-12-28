@@ -188,26 +188,16 @@ npx lint-staged
 ### Layer 2: E2E Assertion (CI Block)
 
 ```typescript
-// e2e/utils/kapwa.ts
-export async function assertKapwaTokens(page: Page): Promise<void> {
-  let mainHTML = await page.locator('main').innerHTML();
+import { test, open } from './test-config';
+import { assertKapwaTokens } from './utils/kapwa';
 
-  // Strip code examples that intentionally show "wrong" usage
-  mainHTML = mainHTML.replace(/<pre[^>]*>[\s\S]*?<\/pre>/gi, '');
-
-  // Positive: semantic tokens MUST be present
-  expect(mainHTML).toMatch(/text-kapwa-text-/);
-  expect(mainHTML).toMatch(/bg-kapwa-bg-/);
-  expect(mainHTML).toMatch(/border-kapwa-border-/);
-
-  // Negative: raw Tailwind colors MUST NOT be present
-  expect(mainHTML).not.toMatch(/text-(slate|gray|blue|green|red|yellow)-\d+/);
-  expect(mainHTML).not.toMatch(/bg-(slate|gray|blue|green|red|yellow)-\d+/);
-  expect(mainHTML).not.toMatch(/border-(slate|gray|blue|green|red|yellow)-\d+/);
-}
+test('page uses Kapwa semantic tokens', async ({ page }) => {
+  await open(page, '/services');
+  await assertKapwaTokens(page);
+});
 ```
 
-**Key design**: Scopes checks to `<main>` only (excludes Navbar/Footer legacy), strips `<pre>` tags (code examples).
+**Key design**: Reads the classes inside `#main-content` only (excludes Navbar/Footer), skips `<pre>` (code examples that show wrong usage), and allows the raw colors that `Button` and `Banner` of `@bettergov/kapwa` set themselves.
 
 ### Layer 3: AI Skill (Developer Guidance)
 
@@ -575,51 +565,32 @@ await logAuditBatch(env, entries);  // Promise.allSettled internally
 
 **Source**: `e2e/test-config.ts`
 
-Extended Playwright fixture that auto-mocks all API routes when `CI=true`:
+Extended Playwright fixture that answers every request a page makes, locally and in CI:
 
-```typescript
-// e2e/test-config.ts
-import { test as base, expect } from '@playwright/test';
+- Our own `/api/*`: replies from the `API` table by path, 404 for anything else.
+- Meilisearch: searches `e2e/fixtures/dpwh.json` and `philgeps.json` by word, status, limit, and offset.
+- Any other host: an empty reply.
 
-const shouldMockApis = process.env.CI === 'true' || process.env.MOCK_API === 'true';
-
-export const test = base.extend({
-  page: async ({ page }, use) => {
-    if (shouldMockApis) {
-      // Most specific routes first, catch-all last
-      await page.route('**/api/weather**', route => route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({ /* realistic mock data */ }),
-      }));
-
-      await page.route('**/api/openlgu/**', route => route.fulfill({
-        body: JSON.stringify({ data: [], offline: true }),
-      }));
-
-      await page.route('**/api/**', route => route.fulfill({
-        body: JSON.stringify({ data: null, offline: true }),
-      }));
-    }
-    await use(page);
-  },
-});
-
-export { expect };
-```
+It also fails a test when the page throws an uncaught error. The directory data (officials, barangays, departments) is replaced at build time: `vite build --mode e2e` reads `e2e/fixtures/directory/` instead of `src/data/directory/`.
 
 **Usage**: Import from `./test-config` instead of `@playwright/test`:
 
 ```typescript
-import { test, expect } from './test-config';
+import { test, expect, open } from './test-config';
 
 test('homepage loads', async ({ page }) => {
-  await page.goto('/');
-  // API calls are already mocked — no setup needed
+  await open(page, '/'); // also waits for the lazy-loaded content
+  await expect(page.getByText('Quick Access')).toBeVisible();
 });
 ```
 
-**Why it works**: Zero mocking code in test files. Mocks are set up before the page is used. Deterministic in CI, real API in local dev.
+To change one reply, add a route in the test. Playwright uses the route that was registered last:
+
+```typescript
+await page.route('**/api/admin/review-queue*', route =>
+  route.fulfill({ json: { items: [], pagination: { total: 0 } } })
+);
+```
 
 ---
 
@@ -682,9 +653,8 @@ Deploy Job (only runs after quality gate)
 ### Parallel E2E Jobs
 
 ```yaml
-e2e:           # Standard E2E (all browsers: Chromium, Firefox, WebKit, Mobile)
-e2e-visual:    # Visual regression (@visual tag, PR only, continue-on-error)
-e2e-a11y:      # Accessibility (@a11y tag, continue-on-error)
+e2e:                # Everything except @a11y, in Chromium
+e2e-accessibility:  # @a11y tag: axe rules for WCAG 2.1 A and AA, except color contrast
 ```
 
 ### Security Posture
@@ -707,7 +677,7 @@ projects: [
 ],
 ```
 
-CI: `forbidOnly`, 2 retries, blob reporter. Local: HTML reporter, no retries, auto-reuse dev server.
+CI runs Chromium only (`--project=chromium`), with `forbidOnly`, 1 retry, and an HTML report uploaded on failure. The other browsers are for local runs.
 
 ---
 

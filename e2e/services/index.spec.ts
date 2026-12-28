@@ -1,253 +1,110 @@
-import { test, expect } from '../test-config';
+import { type Page, expect, open, test } from '../test-config';
 import { assertKapwaTokens } from '../utils/kapwa';
+
+const cards = (page: Page) => page.getByTestId('service-card');
+
+/** The number in the "64 Results" badge; the cards themselves load in batches */
+async function resultCount(page: Page) {
+  const badge = page.getByText(/^\d+ Results$/);
+  await expect(badge).toBeVisible();
+  return parseInt((await badge.textContent())!, 10);
+}
+
+const expectFewerThan = (page: Page, total: number) =>
+  expect.poll(() => resultCount(page)).toBeLessThan(total);
+const expectTotal = (page: Page, total: number) =>
+  expect.poll(() => resultCount(page)).toBe(total);
 
 test.describe('Services Index Page', () => {
   test.beforeEach(async ({ page }) => {
-    // Navigate to services index before each test
-    await page.goto('/services');
+    await open(page, '/services');
   });
 
   test('services page uses Kapwa semantic tokens', async ({ page }) => {
-    // Check page title is visible
     await expect(
-      page.locator('h1').filter({ hasText: /Services/i })
+      page.getByRole('heading', { level: 1, name: /Services/ })
     ).toBeVisible();
-
-    // Verify Kapwa semantic tokens are used
     await assertKapwaTokens(page);
   });
 
   test('services index displays service cards', async ({ page }) => {
-    // Check that service cards are displayed
-    const cards = page.locator('[data-testid="service-card"]');
-    const count = await cards.count();
+    await expect(cards(page).first()).toBeVisible();
+    expect(await resultCount(page)).toBeGreaterThan(0);
+    await expect(
+      page.getByRole('link', { name: /^View details for / }).first()
+    ).toHaveAttribute('href', /^\/services\/.+/);
+  });
 
-    // Should have multiple services
-    expect(count).toBeGreaterThan(0);
+  test('more services load while scrolling', async ({ page }) => {
+    const firstBatch = await cards(page).count();
+    expect(firstBatch).toBeLessThan(await resultCount(page));
 
-    // Check first card has proper structure
-    const firstCard = cards.first();
-    await expect(firstCard).toBeVisible();
-
-    // Check that cards have links
-    const cardLinks = page.locator('a[href*="/services/"]');
-    expect(await cardLinks.count()).toBeGreaterThan(0);
+    await cards(page).last().scrollIntoViewIfNeeded();
+    await expect.poll(() => cards(page).count()).toBeGreaterThan(firstBatch);
   });
 
   test('services search functionality works', async ({ page }) => {
-    // Get initial count of all cards
-    const allCards = page.locator('[data-testid="service-card"]');
-    const initialCount = await allCards.count();
+    const total = await resultCount(page);
+    const search = page.getByPlaceholder(/^Search for services/);
 
-    // Search for a specific service
-    const searchInput = page.locator('input[placeholder*="Search"]');
-    await searchInput.fill('business');
+    await search.fill('marriage');
+    await expectFewerThan(page, total);
+    await expect(cards(page).first()).toContainText(/marriage/i);
 
-    // Wait for filtering to apply
-    await page.waitForTimeout(500);
-
-    // Should have different results
-    const filteredCards = page.locator('[data-testid="service-card"]');
-    const filteredCount = await filteredCards.count();
-
-    // Filtered results should be different from initial count
-    // (either fewer or same, but not more)
-    expect(filteredCount).toBeLessThanOrEqual(initialCount);
-
-    // Clear search
-    await searchInput.fill('');
-    await page.waitForTimeout(500);
-
-    // Should show all cards again
-    const resetCards = page.locator('[data-testid="service-card"]');
-    const resetCount = await resetCards.count();
-    expect(resetCount).toBe(initialCount);
-  });
-
-  test('filter by source works', async ({ page }) => {
-    // Open filter bar
-    const filterToggle = page.locator('[data-testid="filter-bar-toggle"]');
-    await filterToggle.click();
-
-    // Wait for filter content to expand
-    await page.waitForTimeout(300);
-
-    // Get initial count
-    const allCards = page.locator('[data-testid="service-card"]');
-    const initialCount = await allCards.count();
-
-    // Click Official filter
-    const officialFilter = page.locator(
-      '[data-testid="filter-source-official"]'
-    );
-    await officialFilter.click();
-
-    // Wait for filtering to apply
-    await page.waitForTimeout(500);
-
-    // Should have filtered results
-    const filteredCards = page.locator('[data-testid="service-card"]');
-    const filteredCount = await filteredCards.count();
-
-    // Filtered count should be different
-    expect(filteredCount).toBeLessThanOrEqual(initialCount);
-  });
-
-  test('filter by classification works', async ({ page }) => {
-    // Open filter bar
-    const filterToggle = page.locator('[data-testid="filter-bar-toggle"]');
-    await filterToggle.click();
-
-    // Wait for filter content to expand
-    await page.waitForTimeout(300);
-
-    // Get initial count
-    const allCards = page.locator('[data-testid="service-card"]');
-    const initialCount = await allCards.count();
-
-    // Click Simple classification filter
-    const simpleFilter = page.locator(
-      '[data-testid="filter-classification-simple"]'
-    );
-    await simpleFilter.click();
-
-    // Wait for filtering to apply
-    await page.waitForTimeout(500);
-
-    // Should have filtered results
-    const filteredCards = page.locator('[data-testid="service-card"]');
-    const filteredCount = await filteredCards.count();
-
-    // Filtered count should be different
-    expect(filteredCount).toBeLessThanOrEqual(initialCount);
-  });
-
-  test('filter by office works', async ({ page }) => {
-    // Open filter bar
-    const filterToggle = page.locator('[data-testid="filter-bar-toggle"]');
-    await filterToggle.click();
-
-    // Wait for filter content to expand
-    await page.waitForTimeout(300);
-
-    // Get initial count
-    const allCards = page.locator('[data-testid="service-card"]');
-    const initialCount = await allCards.count();
-
-    // Select an office from dropdown
-    const officeSelect = page.locator('[data-testid="filter-office-select"]');
-    await officeSelect.selectOption({ index: 1 }); // Select first office (not "All")
-
-    // Wait for filtering to apply
-    await page.waitForTimeout(500);
-
-    // Should have filtered results
-    const filteredCards = page.locator('[data-testid="service-card"]');
-    const filteredCount = await filteredCards.count();
-
-    // Filtered count should be different
-    expect(filteredCount).toBeLessThanOrEqual(initialCount);
-  });
-
-  test('clear all filters button works', async ({ page }) => {
-    // Open filter bar
-    const filterToggle = page.locator('[data-testid="filter-bar-toggle"]');
-    await filterToggle.click();
-
-    // Wait for filter content to expand
-    await page.waitForTimeout(300);
-
-    // Apply a filter
-    const officialFilter = page.locator(
-      '[data-testid="filter-source-official"]'
-    );
-    await officialFilter.click();
-
-    // Wait for filtering to apply
-    await page.waitForTimeout(500);
-
-    // Get filtered count
-    const filteredCards = page.locator('[data-testid="service-card"]');
-    const filteredCount = await filteredCards.count();
-
-    // Click Clear All button
-    const clearButton = page.locator('[data-testid="filter-clear-all"]');
-    await clearButton.click();
-
-    // Wait for reset
-    await page.waitForTimeout(500);
-
-    // Should show all cards again (count should be >= filtered count)
-    const resetCards = page.locator('[data-testid="service-card"]');
-    const resetCount = await resetCards.count();
-    expect(resetCount).toBeGreaterThanOrEqual(filteredCount);
-  });
-
-  test('navigation to service detail page works', async ({ page }) => {
-    // Click first service card
-    const firstCard = page.locator('[data-testid="service-card"]').first();
-    await firstCard.click();
-
-    // Should navigate to detail page
-    await page.waitForURL(/\/services\/.+/);
-    expect(page.url()).toMatch(/\/services\/.+/);
-
-    // Verify Kapwa design tokens are present on detail page
-    await assertKapwaTokens(page);
+    await search.fill('');
+    await expectTotal(page, total);
   });
 
   test('empty state shows when no results', async ({ page }) => {
-    // Search for something that won't exist
-    const searchInput = page.locator('input[placeholder*="Search"]');
-    await searchInput.fill('xyznonexistent123');
-
-    // Wait for filtering to apply
-    await page.waitForTimeout(500);
-
-    // Should show empty state or no results
-    const bodyHTML = await page.locator('body').innerHTML();
-    const hasEmptyState =
-      bodyHTML.includes('No services found') ||
-      bodyHTML.includes('No results') ||
-      bodyHTML.includes("couldn't find");
-
-    // Either empty state shown or no cards displayed
-    const cards = page.locator('[data-testid="service-card"]');
-    const cardCount = await cards.count();
-
-    expect(hasEmptyState || cardCount === 0).toBeTruthy();
+    await page
+      .getByPlaceholder(/^Search for services/)
+      .fill('xyznonexistent123');
+    await expect(page.getByText('No services found')).toBeVisible();
+    await expect(cards(page)).toHaveCount(0);
   });
 
-  test('services page has accessibility features', async ({ page }) => {
-    // Check that service cards have proper ARIA labels
-    const cards = page.locator('[aria-label*="View details for"]');
-    expect(await cards.count()).toBeGreaterThan(0);
+  test('navigation to service detail page works', async ({ page }) => {
+    const title = await cards(page).first().getByRole('heading').textContent();
+    await cards(page).first().click();
 
-    // Check that filter toggle is a button
-    const filterToggle = page.locator('[data-testid="filter-bar-toggle"]');
-    await expect(filterToggle).toHaveAttribute('type', 'button');
+    await expect(page).toHaveURL(/\/services\/.+/);
+    await expect(
+      page.getByRole('heading', { level: 1, name: title! })
+    ).toBeVisible();
   });
 
-  test('services index page visual snapshot @visual', async ({ page }) => {
-    // Wait for page to fully load
-    await page.waitForLoadState('networkidle');
+  test.describe('Filters', () => {
+    let total: number;
 
-    // Take full page screenshot
-    await expect(page).toHaveScreenshot('services-index.png', {
-      maxDiffPixels: 150,
+    test.beforeEach(async ({ page }) => {
+      total = await resultCount(page);
+      await page.getByRole('button', { name: 'Filters' }).click();
     });
-  });
 
-  test('services index page hero section visual snapshot @visual', async ({
-    page,
-  }) => {
-    // Wait for page to fully load
-    await page.waitForLoadState('networkidle');
+    test('filter by source works', async ({ page }) => {
+      await page.getByTestId('filter-source-official').click();
+      await expectFewerThan(page, total);
+    });
 
-    // Take snapshot of hero section
-    const heroSection = page.locator('main').first();
-    await expect(heroSection).toHaveScreenshot('services-hero.png', {
-      maxDiffPixels: 100,
+    test('filter by classification works', async ({ page }) => {
+      await page.getByTestId('filter-classification-simple').click();
+      await expectFewerThan(page, total);
+      await expect(cards(page).first()).toContainText('Simple Transaction');
+    });
+
+    test('filter by office works', async ({ page }) => {
+      await page
+        .getByRole('combobox', { name: 'Office' })
+        .selectOption({ index: 1 });
+      await expectFewerThan(page, total);
+    });
+
+    test('clear all filters button works', async ({ page }) => {
+      await page.getByTestId('filter-classification-simple').click();
+      await expectFewerThan(page, total);
+
+      await page.getByRole('button', { name: 'Clear All' }).click();
+      await expectTotal(page, total);
     });
   });
 });

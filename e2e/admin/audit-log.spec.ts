@@ -1,90 +1,59 @@
-import { test, expect } from '../test-config';
+import { expect, open, test } from '../test-config';
+import { breadcrumb } from '../utils/checks';
 import { assertKapwaTokens } from '../utils/kapwa';
 
 test.describe('Admin Audit Log', () => {
   test.beforeEach(async ({ page }) => {
-    // Navigate to audit log page
-    await page.goto('/admin/audit-logs');
+    await open(page, '/admin/audit-logs');
+    await expect(
+      page.getByRole('heading', { level: 2, name: 'Audit Logs' })
+    ).toBeVisible();
   });
 
   test('audit log page uses Kapwa semantic tokens', async ({ page }) => {
-    // Check page title is visible
-    await expect(
-      page.locator('h1').filter({ hasText: /Audit Log/i })
-    ).toBeVisible();
-
-    // Verify Kapwa semantic tokens are used
     await assertKapwaTokens(page);
   });
 
   test('audit log displays log entries', async ({ page }) => {
-    // Wait for page to load
-    await page.waitForLoadState('networkidle');
-
-    // Check that log entry cards or empty state is displayed
-    const logCards = page.locator('[class*="card"]');
-    const emptyState = page.locator('[class*="empty"]');
-
-    const cardCount = await logCards.count();
-    const emptyStateExists = (await emptyState.count()) > 0;
-
-    // Should either have log entries or empty state
-    expect(cardCount > 0 || emptyStateExists).toBeTruthy();
+    const entry = page.getByRole('row', { name: /create_document/ });
+    await expect(entry).toContainText('sample-admin');
+    await expect(entry).toContainText('sample-document');
+    await expect(page.getByText('Showing 1-1 of 1')).toBeVisible();
   });
 
-  test('audit log has filter controls', async ({ page }) => {
-    // Check for filter inputs/selects
-    const filterInputs = page.locator('input[type="text"], input[type="date"]');
-    const filterSelects = page
-      .locator('select')
-      .or(page.locator('[role="combobox"]'));
-
-    const inputCount = await filterInputs.count();
-    const selectCount = await filterSelects.count();
-
-    // Filter controls should be present
-    expect(inputCount + selectCount).toBeGreaterThan(0);
+  test('audit log sends the filters to the server', async ({ page }) => {
+    const request = page.waitForRequest(
+      item =>
+        item.url().includes('/api/admin/audit-logs') &&
+        item.url().includes('update_person')
+    );
+    await page.getByPlaceholder('e.g. create_document').fill('update_person');
+    await request;
   });
 
-  test('audit log is accessible', async ({ page }) => {
-    // Check page has proper heading structure
-    const h1 = page.locator('h1');
-    await expect(h1).toBeVisible();
-
-    // Check that interactive elements are focusable
-    const buttons = page.locator('button, a[href]');
-    const buttonCount = await buttons.count();
-    expect(buttonCount).toBeGreaterThan(0);
-  });
-
-  test('audit log has refresh button', async ({ page }) => {
-    // Check for refresh button
-    const refreshButton = page
-      .locator('button')
-      .filter({
-        hasText: /refresh/i,
-      })
-      .or(page.locator('button[aria-label*="refresh"]'));
-
-    const refreshExists = (await refreshButton.count()) > 0;
-    expect(refreshExists).toBeTruthy();
+  test('audit log refresh button loads the log again', async ({ page }) => {
+    const request = page.waitForRequest(/\/api\/admin\/audit-logs/);
+    await page.getByRole('button', { name: 'Refresh', exact: true }).click();
+    await request;
   });
 
   test('audit log has navigation back to dashboard', async ({ page }) => {
-    // Check for link back to admin dashboard
-    const dashboardLink = page
-      .locator('a[href*="/admin"]')
-      .or(page.locator('a[href*="/admin"]'));
-
-    const linkCount = await dashboardLink.count();
-    expect(linkCount).toBeGreaterThan(0);
+    await breadcrumb(page).getByRole('link', { name: 'Admin' }).click();
+    await expect(page).toHaveURL(/\/admin$/);
   });
+});
 
-  test('audit log navigation works', async ({ page }) => {
-    // Check if there's a link to navigate to other admin pages
-    const adminLinks = page.locator('a[href*="/admin/"]');
-
-    const linkCount = await adminLinks.count();
-    expect(linkCount).toBeGreaterThan(0);
-  });
+test('audit log shows a message when there are no entries', async ({
+  page,
+}) => {
+  await page.route('**/api/admin/audit-logs*', route =>
+    route.fulfill({
+      json: {
+        logs: [],
+        pagination: { page: 1, limit: 50, total: 0, totalPages: 0 },
+      },
+    })
+  );
+  await open(page, '/admin/audit-logs');
+  await expect(page.getByText(/no audit logs/i).first()).toBeVisible();
 });

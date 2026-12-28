@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 
 import { Link, useOutletContext, useParams } from 'react-router-dom';
 
@@ -150,7 +150,7 @@ export default function TermDetail() {
           {breadcrumbs.map((crumb, index) => {
             const isLast = index === breadcrumbs.length - 1;
             return (
-              <div key={crumb.href} className='flex items-center gap-2'>
+              <Fragment key={crumb.href}>
                 {index === 0 ? (
                   <BreadcrumbItem>
                     <BreadcrumbHome href={crumb.href} />
@@ -169,7 +169,7 @@ export default function TermDetail() {
                     </BreadcrumbItem>
                   </>
                 )}
-              </div>
+              </Fragment>
             );
           })}
         </BreadcrumbList>

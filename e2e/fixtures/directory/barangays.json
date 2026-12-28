@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "sample-east",
+    "barangay_name": "BARANGAY SAMPLE EAST",
+    "address": "Sample Street",
+    "trunkline": ["(053) 555-0101"],
+    "officials": [
+      {
+        "role": "Punong Barangay",
+        "name": "Sample East Captain"
+      },
+      {
+        "role": "SB Member",
+        "name": "Sample East Kagawad One"
+      },
+      {
+        "role": "SB Member",
+        "name": "Sample East Kagawad Two"
+      },
+      {
+        "role": "Barangay Secretary",
+        "name": "Sample East Secretary"
+      },
+      {
+        "role": "Barangay Treasurer",
+        "name": "Sample East Treasurer"
+      },
+      {
+        "role": "SK Chairperson",
+        "name": "Sample East Youth Chair"
+      }
+    ]
+  },
+  {
+    "slug": "sample-west",
+    "barangay_name": "BARANGAY SAMPLE WEST",
+    "address": "Sample Street",
+    "trunkline": ["(053) 555-0101"],
+    "officials": [
+      {
+        "role": "Punong Barangay",
+        "name": "Sample West Captain"
+      },
+      {
+        "role": "SB Member",
+        "name": "Sample West Kagawad One"
+      },
+      {
+        "role": "SB Member",
+        "name": "Sample West Kagawad Two"
+      },
+      {
+        "role": "Barangay Secretary",
+        "name": "Sample West Secretary"
+      },
+      {
+        "role": "Barangay Treasurer",
+        "name": "Sample West Treasurer"
+      }
+    ]
+  },
+  {
+    "slug": "sample-hillside",
+    "barangay_name": "BARANGAY SAMPLE HILLSIDE",
+    "address": "Sample Street",
+    "officials": [
+      {
+        "role": "Punong Barangay",
+        "name": "Sample Hillside Captain"
+      },
+      {
+        "role": "SB Member",
+        "name": "Sample Hillside Kagawad One"
+      },
+      {
+        "role": "SB Member",
+        "name": "Sample Hillside Kagawad Two"
+      },
+      {
+        "role": "Barangay Secretary",
+        "name": "Sample Hillside Secretary"
+      },
+      {
+        "role": "Barangay Treasurer",
+        "name": "Sample Hillside Treasurer"
+      },
+      {
+        "role": "SK Chairperson",
+        "name": "Sample Hillside Youth Chair"
+      }
+    ]
+  }
+]

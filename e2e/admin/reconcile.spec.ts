@@ -1,80 +1,58 @@
-import { test, expect } from '../test-config';
+import { expect, open, test } from '../test-config';
+import { breadcrumb } from '../utils/checks';
 import { assertKapwaTokens } from '../utils/kapwa';
 
 test.describe('Admin Reconcile', () => {
   test.beforeEach(async ({ page }) => {
-    // Navigate to reconcile page
-    await page.goto('/admin/reconcile');
+    await open(page, '/admin/reconcile');
+    await expect(
+      page.getByRole('heading', { name: 'Data Reconciliation' })
+    ).toBeVisible();
   });
 
   test('reconcile page uses Kapwa semantic tokens', async ({ page }) => {
-    // Check page title is visible
-    await expect(
-      page.locator('h1').filter({ hasText: /Reconcile/i })
-    ).toBeVisible();
-
-    // Verify Kapwa semantic tokens are used
     await assertKapwaTokens(page);
   });
 
   test('reconcile page displays conflict records', async ({ page }) => {
-    // Wait for page to load
-    await page.waitForLoadState('networkidle');
-
-    // Check that conflict cards or empty state is displayed
-    const conflictCards = page.locator('[class*="card"]');
-    const emptyState = page.locator('[class*="empty"]');
-
-    const cardCount = await conflictCards.count();
-    const emptyStateExists = (await emptyState.count()) > 0;
-
-    // Should either have conflict cards or empty state
-    expect(cardCount > 0 || emptyStateExists).toBeTruthy();
+    await page.getByText('Sample ordinance').click();
+    await expect(page.getByText('Sample title A').first()).toBeVisible();
+    await expect(page.getByText('Sample title B').first()).toBeVisible();
   });
 
-  test('reconcile page has filter controls', async ({ page }) => {
-    // Check for status filter dropdown
-    const filterSelect = page
-      .locator('select')
-      .or(page.locator('[role="combobox"]'));
+  test('conflicts can be filtered by type', async ({ page }) => {
+    const type = page.getByRole('combobox', { name: 'Conflict type' });
 
-    const filterCount = await filterSelect.count();
+    await type.selectOption('authors');
+    await expect(page.getByText('Sample ordinance')).toBeHidden();
+    await expect(
+      page.getByText('No conflicts match these filters.')
+    ).toBeVisible();
 
-    // Filter controls should be present
-    expect(filterCount).toBeGreaterThan(0);
+    await type.selectOption('title');
+    await expect(page.getByText('Sample ordinance')).toBeVisible();
   });
 
-  test('reconcile page is accessible', async ({ page }) => {
-    // Check page has proper heading structure
-    const h1 = page.locator('h1');
-    await expect(h1).toBeVisible();
-
-    // Check that interactive elements are focusable
-    const buttons = page.locator('button, a[href]');
-    const buttonCount = await buttons.count();
-    expect(buttonCount).toBeGreaterThan(0);
+  test('conflicts can be filtered by status', async ({ page }) => {
+    const request = page.waitForRequest(
+      /\/api\/admin\/reconcile\?.*status=resolved/
+    );
+    await page
+      .getByRole('combobox', { name: 'Status' })
+      .selectOption('resolved');
+    await request;
   });
 
-  test('reconcile page has refresh button', async ({ page }) => {
-    // Check for refresh button
-    const refreshButton = page
-      .locator('button')
-      .filter({
-        hasText: /refresh/i,
-      })
-      .or(page.locator('button[aria-label*="refresh"]'));
-
-    const refreshExists = (await refreshButton.count()) > 0;
-    expect(refreshExists).toBeTruthy();
+  test('reconcile refresh button loads the conflicts again', async ({
+    page,
+  }) => {
+    const request = page.waitForRequest(/\/api\/admin\/reconcile/);
+    await page.getByRole('button', { name: 'Refresh' }).click();
+    await request;
   });
 
   test('reconcile page has navigation back to dashboard', async ({ page }) => {
-    // Check for link back to admin dashboard
-    const dashboardLink = page
-      .locator('a[href*="/admin"]')
-      .or(page.locator('a[href*="/admin"]'));
-
-    const linkCount = await dashboardLink.count();
-    expect(linkCount).toBeGreaterThan(0);
+    await breadcrumb(page).getByRole('link', { name: 'Admin' }).click();
+    await expect(page).toHaveURL(/\/admin$/);
   });
 });

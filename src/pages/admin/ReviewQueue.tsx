@@ -464,6 +464,7 @@ export default function ReviewQueue() {
         </div>
         <div className='flex items-center gap-3'>
           <select
+            aria-label='Item type'
             value={typeFilter}
             onChange={e => {
               setTypeFilter(e.target.value as ItemType | 'all');
@@ -478,6 +479,7 @@ export default function ReviewQueue() {
             ))}
           </select>
           <select
+            aria-label='Status'
             value={statusFilter}
             onChange={e => {
               setStatusFilter(e.target.value as ReviewStatus | 'all');
@@ -576,6 +578,8 @@ export default function ReviewQueue() {
                   <div className='flex flex-wrap items-center gap-3'>
                     <button
                       onClick={() => toggleItemSelection(item.id)}
+                      aria-label='Select item'
+                      aria-pressed={selectedItems.has(item.id)}
                       className='hover:text-kapwa-text-brand text-kapwa-text-disabled flex-shrink-0'
                     >
                       {selectedItems.has(item.id) ? (

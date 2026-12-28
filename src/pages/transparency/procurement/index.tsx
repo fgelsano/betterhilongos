@@ -42,11 +42,8 @@ export default function ProcurementPage() {
   const [resultsPerPage, setResultsPerPage] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const totalPages = Math.ceil(results.length / resultsPerPage);
-  const paginatedResults = results.slice(
-    (currentPage - 1) * resultsPerPage,
-    (currentPage - 1) * resultsPerPage + resultsPerPage
-  );
+  const [totalResults, setTotalResults] = useState(0);
+  const totalPages = Math.ceil(totalResults / resultsPerPage);
 
   // Statistics
   const [precomputedStats, setPrecomputedStats] =
@@ -151,7 +148,9 @@ export default function ProcurementPage() {
           chartPromise,
         ]);
 
+        // The server returns one page at a time
         setResults(searchRes.hits as unknown as PhilgepsDoc[]);
+        setTotalResults(searchRes.estimatedTotalHits ?? searchRes.hits.length);
 
         if (statsRes && statsRes.hits.length > 0) {
           setPrecomputedStats(statsRes.hits[0] as unknown as AggregateStats);
@@ -248,7 +247,10 @@ export default function ProcurementPage() {
         <div className='flex w-full flex-col items-center gap-4 md:w-auto md:flex-row'>
           <SearchInput
             value={query}
-            onChangeValue={setQuery}
+            onChangeValue={value => {
+              setQuery(value);
+              setCurrentPage(1);
+            }}
             placeholder='Search contracts...'
             className='w-full md:w-80'
           />
@@ -340,7 +342,7 @@ export default function ProcurementPage() {
                 </tr>
               </thead>
               <tbody className='divide-y divide-kapwa-border-weak'>
-                {paginatedResults.map(row => (
+                {results.map(row => (
                   <tr
                     key={row.id}
                     className='group hover:bg-kapwa-bg-surface-raised/50 transition-colors'
@@ -401,7 +403,7 @@ export default function ProcurementPage() {
             currentPage={currentPage}
             totalPages={totalPages}
             resultsPerPage={resultsPerPage}
-            totalItems={results.length}
+            totalItems={totalResults}
             onPageChange={setCurrentPage}
             onResultsPerPageChange={limit => {
               setResultsPerPage(limit);

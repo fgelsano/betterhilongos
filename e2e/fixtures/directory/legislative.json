@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "12th-sangguniang-bayan",
+    "branch": "Legislative",
+    "chamber": "Sangguniang Bayan",
+    "address": "Sample Session Hall",
+    "trunkline": null,
+    "website": null,
+    "officials": [
+      {
+        "role": "Councilor",
+        "name": "SAMPLE COUNCILOR ONE",
+        "contact": null,
+        "website": null
+      },
+      {
+        "role": "Councilor",
+        "name": "SAMPLE COUNCILOR TWO",
+        "contact": null,
+        "website": "https://example.com/councilor-two"
+      }
+    ],
+    "permanent_committees": [
+      {
+        "committee": "COMMITTEE ON FINANCE",
+        "chairperson": "SAMPLE COUNCILOR ONE",
+        "members": [
+          {
+            "name": "SAMPLE COUNCILOR TWO",
+            "role": "Member"
+          }
+        ]
+      },
+      {
+        "committee": "COMMITTEE ON HEALTH",
+        "chairperson": "SAMPLE COUNCILOR TWO",
+        "members": []
+      }
+    ]
+  }
+]

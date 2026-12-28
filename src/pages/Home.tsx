@@ -15,7 +15,7 @@ import { config } from '@/lib/lguConfig';
 
 const Home: FC = () => {
   return (
-    <main className='grow'>
+    <div className='grow'>
       {/* Documented animation pattern: animate-in fade-in */}
       <div className='animate-in fade-in duration-700'>
         <ErrorBoundary name='Hero'>
@@ -45,7 +45,7 @@ const Home: FC = () => {
           </ErrorBoundary>
         </div>
       </div>
-    </main>
+    </div>
   );
 };
 

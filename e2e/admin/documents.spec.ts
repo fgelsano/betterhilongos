@@ -1,30 +1,34 @@
-import { test, expect } from '../test-config';
+import { expect, open, test } from '../test-config';
 import { assertKapwaTokens } from '../utils/kapwa';
 
 test.describe('Admin Documents Page', () => {
   test.beforeEach(async ({ page }) => {
-    // Navigate to admin documents page
-    await page.goto('/admin/documents');
+    await open(page, '/admin/documents');
+    await expect(
+      page.getByRole('heading', { name: 'Documents Management' })
+    ).toBeVisible();
   });
 
   test('documents page uses Kapwa semantic tokens', async ({ page }) => {
-    // Check page title is visible
-    await expect(
-      page.locator('h1').filter({ hasText: /Documents/i })
-    ).toBeVisible();
-
     await assertKapwaTokens(page);
   });
 
-  test('documents page displays document table or cards', async ({ page }) => {
-    // Wait for content to load
-    await page.waitForLoadState('networkidle');
+  test('documents page displays document table', async ({ page }) => {
+    const row = page.getByRole('row', { name: /2025-01/ });
+    await expect(row).toContainText('Sample ordinance');
+    await expect(row.getByRole('link', { name: 'View PDF' })).toHaveAttribute(
+      'href',
+      'https://example.com/sample.pdf'
+    );
+  });
 
-    // Check for document table or cards
-    const table = page.locator('table');
-    const cards = page.locator('[class*="card"]');
-
-    const hasContent = (await table.count()) > 0 || (await cards.count()) > 0;
-    expect(hasContent).toBeTruthy();
+  test('documents page sends the filters to the server', async ({ page }) => {
+    const request = page.waitForRequest(
+      /\/api\/admin\/documents\?.*type=resolution/
+    );
+    await page
+      .getByRole('combobox', { name: 'Document type' })
+      .selectOption('resolution');
+    await request;
   });
 });

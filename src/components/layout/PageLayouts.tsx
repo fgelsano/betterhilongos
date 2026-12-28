@@ -77,18 +77,23 @@ export function ModuleHeader({
   title,
   description,
   children,
+  headingLevel = 2,
 }: {
   title: string;
   description?: string;
   children?: ReactNode;
+  /** Use 1 on a page without a header of its own */
+  headingLevel?: 1 | 2;
 }) {
+  const Heading = `h${headingLevel}` as const;
+
   return (
     <div className='border-kapwa-border-weak mb-8 border-b pb-6'>
       <div className='flex flex-col justify-between gap-4 md:flex-row md:items-end'>
         <div className='max-w-2xl'>
-          <h2 className='text-kapwa-text-strong kapwa-heading-lg font-extrabold tracking-tight'>
+          <Heading className='text-kapwa-text-strong kapwa-heading-lg font-extrabold tracking-tight'>
             {title}
-          </h2>
+          </Heading>
           {description && (
             <p className='text-kapwa-text-disabled mt-1 text-sm md:text-base'>
               {description}

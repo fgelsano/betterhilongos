@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "municipal-engineering-office",
+    "office_name": "MUNICIPAL ENGINEERING OFFICE",
+    "address": "Sample Municipal Hall",
+    "trunkline": ["(053) 555-0102"],
+    "website": null,
+    "email": "engineering@example.com",
+    "department_head": {
+      "name": "SAMPLE ENGINEER",
+      "contact": null,
+      "email": null
+    }
+  },
+  {
+    "slug": "municipal-health-office",
+    "office_name": "MUNICIPAL HEALTH OFFICE",
+    "address": "Sample Health Center",
+    "trunkline": ["(053) 555-0103"],
+    "website": "https://example.com/health",
+    "email": "health@example.com",
+    "department_head": {
+      "name": "SAMPLE HEALTH OFFICER",
+      "contact": null,
+      "email": null
+    }
+  },
+  {
+    "slug": "sample-records-office",
+    "office_name": "SAMPLE RECORDS OFFICE",
+    "address": null,
+    "trunkline": null,
+    "website": null,
+    "email": null,
+    "department_head": null
+  }
+]

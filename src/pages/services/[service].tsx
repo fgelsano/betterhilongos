@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+
 import { Link, useParams } from 'react-router-dom';
 
 import { format, isValid } from 'date-fns';
@@ -160,7 +162,7 @@ export default function ServiceDetail() {
           {breadcrumbs.map((crumb, index) => {
             const isLast = index === breadcrumbs.length - 1;
             return (
-              <div key={crumb.href} className='flex items-center gap-2'>
+              <Fragment key={crumb.href}>
                 {index === 0 ? (
                   <BreadcrumbItem>
                     <BreadcrumbHome href={crumb.href} />
@@ -181,7 +183,7 @@ export default function ServiceDetail() {
                     </BreadcrumbItem>
                   </>
                 )}
-              </div>
+              </Fragment>
             );
           })}
         </BreadcrumbList>

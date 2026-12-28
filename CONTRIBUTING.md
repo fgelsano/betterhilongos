@@ -108,14 +108,17 @@ npm run dev
 ### Testing
 
 ```bash
-# Run E2E tests
-npm run test:e2e
+# Install the test browser (once)
+npx playwright install chromium
+
+# Run E2E tests in Chromium, as CI does
+npm run test:e2e -- --project=chromium
 
 # Run specific test file
-npx playwright test services.spec.ts
+npx playwright test services/index.spec.ts --project=chromium
 
 # Run with debug mode
-npx playwright test --debug
+npx playwright test --project=chromium --debug
 
 # Check linting
 npm run lint
@@ -124,7 +127,11 @@ npm run lint
 npm run format
 ```
 
-**Note:** E2E tests use Playwright with shared utilities in `e2e/utils/` for common testing patterns like semantic token validation.
+**Note:** E2E tests build the site and run against that build. They never use live services or real people's data:
+
+- `e2e/fixtures/directory/` holds sample officials, barangays, and departments. They replace `src/data/directory/` in the test build only.
+- `e2e/test-config.ts` answers every API and external request, and fails a test when a page throws an error. Import `test`, `expect`, and `open` from it instead of `@playwright/test`.
+- Tests for sections turned off in `config/lgu.config.json` are skipped until the section is turned on.
 
 ### Pre-commit Hooks
 
@@ -216,7 +223,7 @@ Edit `config/lgu.config.json` - changes apply automatically.
 
 ### Before Submitting
 
-- [ ] Tests pass locally (`npm run test:e2e`)
+- [ ] Tests pass locally (`npm run test:e2e -- --project=chromium`)
 - [ ] No linting errors (`npm run lint`)
 - [ ] Code is formatted (`npm run format`)
 - [ ] Commits follow conventional format

@@ -153,7 +153,7 @@ export default function DepartmentDetail() {
       </Card>
 
       {/* --- MAIN CONTENT --- */}
-      <main id='main-content' className='space-y-6'>
+      <div className='space-y-6'>
         {/* Office Leadership */}
         {dept.department_head?.name && (
           <div
@@ -255,7 +255,7 @@ export default function DepartmentDetail() {
             </CardContent>
           </Card>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

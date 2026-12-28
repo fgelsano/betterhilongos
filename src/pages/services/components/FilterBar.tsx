@@ -144,6 +144,7 @@ export default function FilterBar({
                 </h4>
               </div>
               <select
+                aria-label='Office'
                 value={selectedOfficeDivision}
                 onChange={e => onOfficeDivisionChange(e.target.value)}
                 className='border-kapwa-border-weak bg-kapwa-bg-surface-raised text-kapwa-text-strong w-full rounded-lg border px-3 py-1.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-kapwa-border-brand'

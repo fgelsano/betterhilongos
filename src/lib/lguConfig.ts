@@ -35,6 +35,8 @@ export interface LGUConfig {
   location: {
     coordinates: { lat: number; lon: number };
     weather: { defaultCity: string };
+    /** Landline area code without the leading 0 */
+    phoneAreaCode: string;
   };
   transparency: {
     procurement: {

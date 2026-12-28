@@ -72,6 +72,8 @@ export function SidebarLayout({
         {/* Mobile Sidebar Toggle */}
         <div className='mb-4 md:hidden'>
           <button
+            type='button'
+            aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className='border-kapwa-border-weak bg-kapwa-bg-surface text-kapwa-text-support active:bg-kapwa-bg-surface-raised flex w-full items-center justify-between rounded-xl border px-4 py-3 font-bold shadow-sm'
           >
@@ -132,14 +134,14 @@ export function SidebarLayout({
           </aside>
 
           {/* Main Content */}
-          <main className='min-w-0 flex-1 transition-all duration-500 ease-in-out'>
+          <div className='min-w-0 flex-1 transition-all duration-500 ease-in-out'>
             <div
               id='layout-content'
               className='border-kapwa-border-weak bg-kapwa-bg-surface min-h-[50vh] rounded-2xl border p-4 shadow-sm md:p-8'
             >
               {children}
             </div>
-          </main>
+          </div>
         </div>
       </div>
     </div>

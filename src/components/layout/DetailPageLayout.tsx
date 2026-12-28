@@ -14,6 +14,7 @@ import {
   ContactItem,
 } from '@/components/data-display/ContactInfo';
 import { Card, CardContent } from '@/components/ui/Card';
+import { toTelUri } from '@/lib/utils';
 
 export interface DetailPageLayoutProps {
   title: string;
@@ -91,7 +92,7 @@ export function DetailPageLayout({
                 icon={PhoneIcon}
                 label='Phone'
                 value={contact.phone}
-                href={`tel:${contact.phone}`}
+                href={toTelUri(contact.phone) ?? `tel:${contact.phone}`}
               />
             )}
             {contact.address && (

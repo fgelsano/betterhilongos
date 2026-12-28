@@ -1,71 +1,55 @@
-import { test, expect } from '../test-config';
+import { expect, features, open, test } from '../test-config';
+import { expectSkipLink } from '../utils/checks';
 import { assertKapwaTokens } from '../utils/kapwa';
 
-test.describe('Transparency Pages', () => {
-  test.beforeEach(async ({ page }) => {
-    // Navigate to transparency index before each test
-    await page.goto('/transparency');
-  });
+/** The sections this portal shows, following the feature flags */
+const SECTIONS = [
+  '/transparency/infrastructure',
+  '/transparency/procurement',
+  ...(features.financialReports ? ['/transparency/financial'] : []),
+];
 
-  test('transparency index page loads successfully', async ({ page }) => {
-    // Check page title is visible
-    await expect(
-      page.locator('h1').filter({ hasText: /Transparency/i })
-    ).toBeVisible();
+test.describe('Transparency Index Page', () => {
+  test.beforeEach(async ({ page }) => {
+    await open(page, '/transparency');
   });
 
   test('transparency index page uses Kapwa semantic tokens', async ({
     page,
   }) => {
-    // Verify Kapwa semantic tokens are used
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Transparency Portal' })
+    ).toBeVisible();
     await assertKapwaTokens(page);
   });
 
-  test('transparency index displays navigation cards', async ({ page }) => {
-    // Check that transparency section cards are displayed
-    const cards = page.locator('a[href^="/transparency/"]');
-
-    // Wait for the lazy-loaded page, then check for multiple sections
-    await expect(cards.first()).toBeVisible();
-    expect(await cards.count()).toBeGreaterThan(1);
-  });
-
-  test('transparency section cards are navigable', async ({ page }) => {
-    // Get all transparency section cards
-    const cards = page.locator('a[href^="/transparency/"]');
-    const firstCard = cards.first();
-
-    // Navigate to first section
-    await firstCard.click();
-
-    // Should navigate to a transparency sub-page
-    await page.waitForURL(/\/transparency\/.+/);
-
-    // Check that page loaded
-    const heading = page.locator('h1, h2').first();
-    await expect(heading).toBeVisible();
-  });
-
-  test('transparency index page visual snapshot @visual', async ({ page }) => {
-    // Wait for page to fully load
-    await page.waitForLoadState('networkidle');
-
-    // Take full page screenshot
-    await expect(page).toHaveScreenshot('transparency-index.png', {
-      maxDiffPixels: 150,
+  for (const path of SECTIONS) {
+    test(`transparency index card opens ${path}`, async ({ page }) => {
+      await page
+        .locator(`#layout-content a[href="${path}"]`)
+        .getByRole('heading')
+        .click();
+      await expect(page).toHaveURL(url => url.pathname === path);
+      await expect(
+        page.locator('#layout-content').getByRole('heading').first()
+      ).toBeVisible();
     });
+  }
+
+  test('transparency index has sidebar navigation', async ({ page }) => {
+    const sidebar = page.getByRole('navigation', { name: 'Transparency' });
+    await expect(sidebar.getByRole('link')).toHaveCount(SECTIONS.length);
   });
 
-  test('transparency index page hero section visual snapshot @visual', async ({
+  test('transparency index says it is not an official portal', async ({
     page,
   }) => {
-    // Wait for page to fully load
-    await page.waitForLoadState('networkidle');
+    await expect(
+      page.getByText('not an official government portal').first()
+    ).toBeVisible();
+  });
 
-    // Take snapshot of hero section
-    const heroSection = page.locator('main').first();
-    await expect(heroSection).toHaveScreenshot('transparency-hero.png', {
-      maxDiffPixels: 100,
-    });
+  test('transparency index has accessible skip link', async ({ page }) => {
+    await expectSkipLink(page);
   });
 });

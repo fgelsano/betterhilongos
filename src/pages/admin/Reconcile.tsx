@@ -19,7 +19,6 @@ import {
 import { Badge } from '@/components/ui/Badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
-import SelectPicker from '@/components/ui/SelectPicker';
 import { adminApi } from '@/lib/admin-api';
 
 // Define the interface locally since it's not exported
@@ -224,19 +223,20 @@ export default function Reconcile() {
     );
   }
 
-  if (items.length === 0 && !loading) {
+  if (items.length === 0 && !loading && statusFilter === 'all') {
     return (
       <EmptyState
         title='No conflicts to reconcile'
-        message={
-          statusFilter !== 'all'
-            ? `No conflicts with status "${statusFilter}"`
-            : 'All data has been reconciled!'
-        }
+        message='All data has been reconciled!'
         icon={GitMerge}
       />
     );
   }
+
+  const visibleItems = items.filter(
+    item =>
+      conflictTypeFilter === 'all' || item.conflict_type === conflictTypeFilter
+  );
 
   return (
     <div className='space-y-6'>
@@ -251,24 +251,36 @@ export default function Reconcile() {
           </p>
         </div>
         <div className='flex items-center gap-3'>
-          <SelectPicker
+          <select
+            aria-label='Conflict type'
             value={conflictTypeFilter}
-            onChange={v => {
-              setConflictTypeFilter(v as ConflictType | 'all');
+            onChange={e => {
+              setConflictTypeFilter(e.target.value as ConflictType | 'all');
               setPage(0);
             }}
-            options={conflictTypeOptions}
-            className='w-40'
-          />
-          <SelectPicker
+            className='border-kapwa-border-weak bg-kapwa-bg-surface h-9 rounded-md border px-3 py-1 text-sm'
+          >
+            {conflictTypeOptions.map(option => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label='Status'
             value={statusFilter}
-            onChange={v => {
-              setStatusFilter(v as ReconcileStatus | 'all');
+            onChange={e => {
+              setStatusFilter(e.target.value as ReconcileStatus | 'all');
               setPage(0);
             }}
-            options={statusOptions}
-            className='w-40'
-          />
+            className='border-kapwa-border-weak bg-kapwa-bg-surface h-9 rounded-md border px-3 py-1 text-sm'
+          >
+            {statusOptions.map(option => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
           <Button
             variant='outline'
             size='sm'
@@ -286,7 +298,12 @@ export default function Reconcile() {
         <div className='space-y-4 lg:col-span-1'>
           <h3 className='text-kapwa-text-strong font-bold'>Conflicts</h3>
           <div className='space-y-3'>
-            {items.map(item => (
+            {visibleItems.length === 0 && (
+              <p className='text-kapwa-text-support text-sm'>
+                No conflicts match these filters.
+              </p>
+            )}
+            {visibleItems.map(item => (
               <Card
                 key={item.id}
                 variant='default'
@@ -326,6 +343,7 @@ export default function Reconcile() {
                       <Button
                         variant='ghost'
                         size='sm'
+                        aria-label='Resolve with suggested value'
                         onClick={e => {
                           e.stopPropagation();
                           resolveConflict(

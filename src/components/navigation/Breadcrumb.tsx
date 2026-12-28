@@ -148,8 +148,8 @@ const BreadcrumbHome = forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
       )}
       {...props}
     >
-      <HomeIcon className='h-4 w-4' />
-      {children}
+      <HomeIcon className='h-4 w-4' aria-hidden='true' />
+      {children ?? <span className='sr-only'>Home</span>}
     </Link>
   )
 );
