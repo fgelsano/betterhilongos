@@ -1,1 +1,53 @@
-[]
+[
+  {
+    "slug": "sangguniang-bayan",
+    "branch": "Legislative",
+    "chamber": "17th Sangguniang Bayan",
+    "address": "Legislative Building, Western Barangay",
+    "trunkline": "(053) 567-9703",
+    "website": "https://sbhilongos.com",
+    "officials": [
+      {
+        "role": "Councilor, Majority Floor Leader",
+        "name": "MANUEL M. GABISAN"
+      },
+      {
+        "role": "Councilor",
+        "name": "CRIS ANTONIO B. ONG"
+      },
+      {
+        "role": "Councilor",
+        "name": "MANUEL V. LORA"
+      },
+      {
+        "role": "Councilor",
+        "name": "JOSEPH F. FULACHE"
+      },
+      {
+        "role": "Councilor",
+        "name": "ALINE B. REOMA"
+      },
+      {
+        "role": "Councilor",
+        "name": "BERNADETH M. NERVES"
+      },
+      {
+        "role": "Councilor",
+        "name": "TRINIDAD V. ZARATE"
+      },
+      {
+        "role": "Councilor",
+        "name": "FRANCISCO M. ORTEGA"
+      },
+      {
+        "role": "Liga ng mga Barangay President",
+        "name": "RICHARD BENEDICT V. OGARIO"
+      },
+      {
+        "role": "SK Federation President",
+        "name": "CECILLE ANTOINETTE C. SABRIDO"
+      }
+    ],
+    "permanent_committees": []
+  }
+]
